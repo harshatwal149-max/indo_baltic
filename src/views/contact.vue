@@ -1,7 +1,5 @@
 <script setup>
 import { ref } from 'vue'
-import SiteHeader from '../components/siteheader.vue'
-import SiteFooter from '../components/sitefooter.vue'
 
 const form = ref({
     name: '',
@@ -19,273 +17,270 @@ function submitForm() {
 </script>
 
 <template>
-    <div class="min-h-screen bg-white text-slate-800">
-        <SiteHeader />
+    <div class="min-h-screen overflow-hidden bg-[#fffdf9] text-[#17233b]">
 
-        <!-- Hero -->
-        <section class="bg-[#092c59] px-5 py-16 text-white sm:py-20 lg:py-24">
-            <div class="mx-auto max-w-7xl">
-                <p class="mb-5 font-bold uppercase tracking-[4px] text-[#ffb900]">
+        <!-- PAGE HERO -->
+        <section class="relative isolate overflow-hidden bg-gradient-to-br from-[#8f1028] via-[#790d23] to-[#510b1b] px-5 py-16 text-white sm:py-20 lg:py-24">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#f7a51b] via-[#ffd15c] to-[#188044]"></div>
+            <div class="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border-[50px] border-white/[0.04]"></div>
+            <div class="pointer-events-none absolute -bottom-36 -left-20 h-80 w-80 rounded-full bg-[#f3a51b]/10 blur-3xl"></div>
+
+            <div class="relative mx-auto max-w-[1450px]">
+                <p class="mb-4 inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.24em] text-[#ffd15c] sm:text-sm">
+                    <span class="h-[3px] w-9 rounded-full bg-[#ffd15c]"></span>
                     Get In Touch
                 </p>
 
-                <h1 class="text-4xl font-extrabold md:text-6xl">
-                    Contact Us
+                <h1 class="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                    Let's Start a
+                    <span class="text-[#ffd15c]">Conversation.</span>
                 </h1>
 
-                <p class="mt-6 max-w-2xl text-lg leading-8 text-blue-100">
+                <p class="mt-6 max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
                     Have a question, business proposal, or need assistance?
                     Our team is ready to hear from you.
                 </p>
 
-                <div class="mt-8 flex gap-3 text-sm text-blue-100">
-                    <RouterLink to="/" class="hover:text-[#ffb900]">Home</RouterLink>
-                    <span>/</span>
-                    <span class="text-[#ffb900]">Contact</span>
+                <div class="mt-8 flex items-center gap-3 text-sm font-medium text-white/75">
+                    <RouterLink to="/" class="transition hover:text-[#ffd15c]">Home</RouterLink>
+                    <span class="text-[#ffd15c]">/</span>
+                    <span class="text-white">Contact</span>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section class="px-4 py-12 sm:px-5 sm:py-16 lg:py-24">
-            <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-5 lg:gap-6">
+        <!-- CONTACT CONTENT -->
+        <section class="px-5 py-14 sm:py-16 lg:px-8 lg:py-20">
+            <div class="mx-auto grid max-w-[1450px] items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:gap-14">
 
-                <!-- Contact Details -->
-                <div class="lg:col-span-2">
-                    <p class="mb-3 font-bold uppercase tracking-[3px] text-[#d99c00]">
+                <!-- CONTACT DETAILS -->
+                <div class="min-w-0">
+                    <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-[#a51630] sm:text-sm">
                         Contact Information
                     </p>
 
-                    <h2 class="text-3xl font-extrabold leading-tight text-[#092c59] md:text-4xl">
-                        Let's Start a Conversation
+                    <h2 class="max-w-lg text-3xl font-extrabold leading-tight tracking-tight text-[#10294b] sm:text-4xl">
+                        We'd Love to Hear From You
                     </h2>
 
-                    <p class="mt-5 leading-7 text-slate-600">
+                    <p class="mt-4 max-w-lg text-sm leading-7 text-slate-600 sm:text-base">
                         Reach out to us for enquiries about our services,
                         partnerships, or business opportunities.
                     </p>
 
-                    <div class="mt-10 space-y-7">
-
+                    <div class="mt-8 space-y-4">
                         <!-- EMAIL -->
-                        <div class="flex items-center gap-5">
-                            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#fff7df] transition-colors hover:bg-[#ffb900]">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="28"
-                                    height="28"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="#092c59"
-                                    stroke-width="1.7"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    class="block h-7 w-7"
-                                    aria-hidden="true"
-                                >
+                        <a
+                            href="mailto:info@indobaltictrade.lv"
+                            class="group flex items-center gap-4 rounded-2xl border border-[#eee5df] bg-white p-4 shadow-[0_4px_18px_rgba(24,35,59,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#e8c477] hover:shadow-md sm:p-5"
+                        >
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff3dc] text-[#8f1028] transition group-hover:bg-[#8f1028] group-hover:text-white">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="3" y="5" width="18" height="14" rx="2"/>
                                     <path d="m3 7 9 6 9-6"/>
                                 </svg>
-                            </div>
-
-                            <div class="min-w-0">
-                                <h3 class="font-bold text-[#092c59]">
-                                    Email Address
-                                </h3>
-
-                                <a
-                                    href="mailto:info@indobaltictrade.lv"
-                                    class="mt-1 block break-all text-slate-600 hover:text-[#d99c00]"
-                                >
-                                    info@indobaltictrade.lv
-                                </a>
-                            </div>
-                        </div>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-xs font-bold uppercase tracking-wider text-[#a51630]">Email Address</span>
+                                <span class="mt-1 block break-all text-sm font-semibold text-[#10294b] sm:text-base">info@indobaltictrade.lv</span>
+                            </span>
+                            <span class="ml-auto text-lg text-[#c18a20] transition group-hover:translate-x-1">→</span>
+                        </a>
 
                         <!-- PHONE -->
-                        <div class="flex items-center gap-5">
-                            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#fff7df] transition-colors hover:bg-[#ffb900]">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="28"
-                                    height="28"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="#092c59"
-                                    stroke-width="1.7"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    class="block h-7 w-7"
-                                    aria-hidden="true"
-                                >
+                        <a
+                            href="tel:+37128830685"
+                            class="group flex items-center gap-4 rounded-2xl border border-[#eee5df] bg-white p-4 shadow-[0_4px_18px_rgba(24,35,59,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#e8c477] hover:shadow-md sm:p-5"
+                        >
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff3dc] text-[#8f1028] transition group-hover:bg-[#8f1028] group-hover:text-white">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M5 4h3l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>
                                 </svg>
-                            </div>
-
-                            <div>
-                                <h3 class="font-bold text-[#092c59]">
-                                    Phone Number
-                                </h3>
-
-                                <a
-                                    href="tel:+37128830685"
-                                    class="mt-1 block text-slate-600 hover:text-[#d99c00]"
-                                >
-                                    +371 28 830 685
-                                </a>
-                            </div>
-                        </div>
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-xs font-bold uppercase tracking-wider text-[#a51630]">Phone Number</span>
+                                <span class="mt-1 block text-sm font-semibold text-[#10294b] sm:text-base">+371 28 830 685</span>
+                            </span>
+                            <span class="ml-auto text-lg text-[#c18a20] transition group-hover:translate-x-1">→</span>
+                        </a>
 
                         <!-- LOCATION -->
-                        <div class="flex items-center gap-5">
-                            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#fff7df] transition-colors hover:bg-[#ffb900]">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="28"
-                                    height="28"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="#092c59"
-                                    stroke-width="1.7"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    class="block h-7 w-7"
-                                    aria-hidden="true"
-                                >
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Maz%C4%81+Krasta+iela+37A%2C+Riga%2C+Latvia"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group flex items-center gap-4 rounded-2xl border border-[#eee5df] bg-white p-4 shadow-[0_4px_18px_rgba(24,35,59,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#e8c477] hover:shadow-md sm:p-5"
+                        >
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff3dc] text-[#8f1028] transition group-hover:bg-[#8f1028] group-hover:text-white">
+                                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
                                     <circle cx="12" cy="10" r="2.5"/>
                                 </svg>
-                            </div>
-
-                            <div>
-                                <h3 class="font-bold text-[#092c59]">
-                                    Our Location
-                                </h3>
-
-                                <p class="mt-1 leading-6 text-slate-600">
-                                    Mazā Krasta iela 37A,<br />
-                                    Riga, Latvia
-                                </p>
-                            </div>
-                        </div>
-
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block text-xs font-bold uppercase tracking-wider text-[#a51630]">Our Location</span>
+                                <span class="mt-1 block text-sm font-semibold leading-6 text-[#10294b] sm:text-base">
+                                    Mazā Krasta iela 37A, Riga, Latvia
+                                </span>
+                            </span>
+                            <span class="ml-auto text-lg text-[#c18a20] transition group-hover:translate-x-1">→</span>
+                        </a>
                     </div>
 
                     <!-- BUSINESS ENQUIRIES -->
-                    <div class="mt-10 rounded-xl bg-[#092c59] p-7 text-white">
-                        <h3 class="text-xl font-bold">
-                            Business Enquiries
-                        </h3>
-
-                        <p class="mt-3 leading-7 text-blue-100">
-                            Interested in working with us? Send your enquiry
-                            and our team will be happy to connect with you.
-                        </p>
+                    <div class="relative mt-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#10294b] to-[#071e3c] p-6 text-white sm:p-7">
+                        <div class="absolute -right-10 -top-10 h-36 w-36 rounded-full border-[22px] border-white/[0.05]"></div>
+                        <div class="relative">
+                            <p class="mb-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#ffd15c]">
+                                Let's Collaborate
+                            </p>
+                            <h3 class="text-xl font-extrabold">Business Enquiries</h3>
+                            <p class="mt-3 text-sm leading-7 text-white/80">
+                                Interested in working with us? Send your enquiry
+                                and our team will be happy to connect with you.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Contact Form -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-7 md:p-10 lg:col-span-3">
-                    <h2 class="text-2xl font-extrabold text-[#092c59] md:text-3xl">
-                        Send Us a Message
-                    </h2>
-
-                    <p class="mt-3 text-slate-600">
-                        Fill in the details below and tell us how we can help.
-                    </p>
+                <!-- CONTACT FORM -->
+                <div class="min-w-0 rounded-3xl border border-[#eee5df] bg-white p-5 shadow-[0_12px_40px_rgba(24,35,59,0.07)] sm:p-8 lg:p-9">
+                    <div class="mb-7 border-b border-[#eee5df] pb-6">
+                        <p class="mb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#a51630]">
+                            Send an Enquiry
+                        </p>
+                        <h2 class="text-2xl font-extrabold tracking-tight text-[#10294b] sm:text-3xl">
+                            Send Us a Message
+                        </h2>
+                        <p class="mt-3 text-sm leading-6 text-slate-600">
+                            Fill in the details below and tell us how we can help.
+                        </p>
+                    </div>
 
                     <div
                         v-if="submitted"
-                        class="mt-6 rounded-lg border border-green-200 bg-green-50 p-4 text-green-700"
+                        class="mb-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-800"
                     >
                         Form preview submitted successfully. Backend submission will be connected in the next step.
                     </div>
 
-                    <form class="mt-8 space-y-6" @submit.prevent="submitForm">
-                        <div class="grid gap-6 md:grid-cols-2">
-
+                    <form class="space-y-5" @submit.prevent="submitForm">
+                        <div class="grid gap-5 sm:grid-cols-2">
                             <div>
-                                <label class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Your Name *
+                                <label for="contact-name" class="mb-2 block text-sm font-bold text-[#10294b]">
+                                    Your Name <span class="text-[#a51630]">*</span>
                                 </label>
-
                                 <input
+                                    id="contact-name"
                                     v-model="form.name"
                                     type="text"
                                     required
+                                    autocomplete="name"
                                     placeholder="Enter your name"
-                                    class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-[#092c59] focus:ring-2 focus:ring-[#092c59]/10"
+                                    class="w-full rounded-xl border border-[#e4e1dd] bg-[#fffdf9] px-4 py-3.5 text-sm text-[#17233b] outline-none transition placeholder:text-slate-400 focus:border-[#a51630] focus:bg-white focus:ring-4 focus:ring-[#a51630]/10"
                                 />
                             </div>
 
                             <div>
-                                <label class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Email Address *
+                                <label for="contact-email" class="mb-2 block text-sm font-bold text-[#10294b]">
+                                    Email Address <span class="text-[#a51630]">*</span>
                                 </label>
-
                                 <input
+                                    id="contact-email"
                                     v-model="form.email"
                                     type="email"
                                     required
+                                    autocomplete="email"
                                     placeholder="Enter your email"
-                                    class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-[#092c59] focus:ring-2 focus:ring-[#092c59]/10"
+                                    class="w-full rounded-xl border border-[#e4e1dd] bg-[#fffdf9] px-4 py-3.5 text-sm text-[#17233b] outline-none transition placeholder:text-slate-400 focus:border-[#a51630] focus:bg-white focus:ring-4 focus:ring-[#a51630]/10"
                                 />
                             </div>
 
                             <div>
-                                <label class="mb-2 block text-sm font-semibold text-slate-700">
+                                <label for="contact-phone" class="mb-2 block text-sm font-bold text-[#10294b]">
                                     Phone Number
                                 </label>
-
                                 <input
+                                    id="contact-phone"
                                     v-model="form.phone"
                                     type="tel"
+                                    autocomplete="tel"
                                     placeholder="Enter your phone number"
-                                    class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-[#092c59] focus:ring-2 focus:ring-[#092c59]/10"
+                                    class="w-full rounded-xl border border-[#e4e1dd] bg-[#fffdf9] px-4 py-3.5 text-sm text-[#17233b] outline-none transition placeholder:text-slate-400 focus:border-[#a51630] focus:bg-white focus:ring-4 focus:ring-[#a51630]/10"
                                 />
                             </div>
 
                             <div>
-                                <label class="mb-2 block text-sm font-semibold text-slate-700">
-                                    Subject *
+                                <label for="contact-subject" class="mb-2 block text-sm font-bold text-[#10294b]">
+                                    Subject <span class="text-[#a51630]">*</span>
                                 </label>
-
                                 <input
+                                    id="contact-subject"
                                     v-model="form.subject"
                                     type="text"
                                     required
                                     placeholder="Enter subject"
-                                    class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-[#092c59] focus:ring-2 focus:ring-[#092c59]/10"
+                                    class="w-full rounded-xl border border-[#e4e1dd] bg-[#fffdf9] px-4 py-3.5 text-sm text-[#17233b] outline-none transition placeholder:text-slate-400 focus:border-[#a51630] focus:bg-white focus:ring-4 focus:ring-[#a51630]/10"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label class="mb-2 block text-sm font-semibold text-slate-700">
-                                Your Message *
+                            <label for="contact-message" class="mb-2 block text-sm font-bold text-[#10294b]">
+                                Your Message <span class="text-[#a51630]">*</span>
                             </label>
-
                             <textarea
+                                id="contact-message"
                                 v-model="form.message"
                                 required
                                 rows="6"
                                 placeholder="Write your message here..."
-                                class="w-full resize-y rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-[#092c59] focus:ring-2 focus:ring-[#092c59]/10"
+                                class="w-full resize-y rounded-xl border border-[#e4e1dd] bg-[#fffdf9] px-4 py-3.5 text-sm leading-6 text-[#17233b] outline-none transition placeholder:text-slate-400 focus:border-[#a51630] focus:bg-white focus:ring-4 focus:ring-[#a51630]/10"
                             ></textarea>
                         </div>
 
-                        <button
-                            type="submit"
-                            class="rounded-lg bg-[#ffb900] px-8 py-4 font-bold text-[#092c59] transition hover:bg-[#092c59] hover:text-white"
-                        >
-                            Send Message →
-                        </button>
+                        <div class="flex flex-col items-start justify-between gap-4 border-t border-[#eee5df] pt-5 sm:flex-row sm:items-center">
+                            <p class="text-xs leading-5 text-slate-500">
+                                Fields marked <span class="font-bold text-[#a51630]">*</span> are required.
+                            </p>
+                            <button
+                                type="submit"
+                                class="inline-flex w-full items-center justify-center rounded-full bg-[#8f1028] px-8 py-3.5 text-sm font-extrabold text-white shadow-md shadow-[#8f1028]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#680d20] sm:w-auto"
+                            >
+                                Send Message <span class="ml-3 text-[#ffd15c]">→</span>
+                            </button>
+                        </div>
                     </form>
                 </div>
-
             </div>
         </section>
 
-        <SiteFooter />
+        <!-- LOCATION MAP -->
+        <section class="px-5 pb-14 sm:px-8 lg:px-8 lg:pb-20">
+            <div class="mx-auto max-w-[1450px] overflow-hidden rounded-3xl border border-[#eee5df] bg-white shadow-[0_8px_28px_rgba(24,35,59,0.06)]">
+                <div class="flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#a51630]">Find Us</p>
+                        <h2 class="mt-1 text-xl font-extrabold text-[#10294b] sm:text-2xl">Visit Us in Riga, Latvia</h2>
+                    </div>
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=Maz%C4%81+Krasta+iela+37A%2C+Riga%2C+Latvia"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 text-sm font-extrabold text-[#8f1028] transition hover:text-[#c17a00]"
+                    >
+                        Open in Google Maps <span>↗</span>
+                    </a>
+                </div>
+                <iframe
+                    title="Indo-Baltic Trade location in Riga"
+                    src="https://maps.google.com/maps?q=Maz%C4%81%20Krasta%20iela%2037A%2C%20Riga%2C%20Latvia&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    class="h-64 w-full border-0 sm:h-80 lg:h-[390px]"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                ></iframe>
+            </div>
+        </section>
     </div>
 </template>

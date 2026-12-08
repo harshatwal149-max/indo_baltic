@@ -32,37 +32,82 @@ onMounted(async () => {
     <!-- FIXED HEADER -->
     <div class="fixed inset-x-0 top-0 z-[1000] w-full">
 
-        <!-- TOP CONTACT BAR -->
-        <div class="h-8 w-full bg-[#092c59] text-white">
-            <div
-                class="mx-auto grid h-full w-[92%] max-w-[1450px] grid-cols-2 items-center gap-2 text-[9px] font-semibold min-[400px]:text-[10px] md:grid-cols-3 md:text-xs lg:text-sm"
-            >
-                <a
-                    href="mailto:info@indobaltictrade.lv"
-                    class="min-w-0 truncate text-left hover:text-[#ffb900]"
-                >
-                    info@indobaltictrade.lv
-                </a>
+        <!-- TOP INFORMATION BAR -->
+        <div class="bg-gradient-to-r from-[#f28b13] via-[#a51b27] to-[#790d20] text-white">
+            <div class="mx-auto flex min-h-[34px] w-[94%] max-w-[1450px] items-center justify-between gap-3 py-2">
 
-                <a
-                    href="tel:+37128830685"
-                    class="whitespace-nowrap text-right hover:text-[#ffb900] md:text-center"
-                >
-                    +371 28 830 685
-                </a>
+                <!-- CONTACT DETAILS -->
+                <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-semibold sm:text-[11px] lg:gap-x-6">
 
-                <span class="hidden whitespace-nowrap text-right md:block">
-                    Mazā Krasta iela 37A, Riga, Latvia
-                </span>
+                    <!-- EMAIL -->
+                    <a
+                        href="mailto:info@indobaltictrade.lv"
+                        class="flex min-w-0 items-center gap-1.5 transition hover:text-[#ffe3a1]"
+                    >
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="m3 7 9 6 9-6"/>
+                        </svg>
+                        <span class="truncate">info@indobaltictrade.lv</span>
+                    </a>
+
+                    <!-- PHONE -->
+                    <a
+                        href="tel:+37128830685"
+                        class="flex shrink-0 items-center gap-1.5 transition hover:text-[#ffe3a1]"
+                    >
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.79a2 2 0 0 1-.45 2.11L9.05 10.9a16 16 0 0 0 4.05 4.05l1.28-1.27a2 2 0 0 1 2.11-.45c.89.34 1.83.57 2.79.69A2 2 0 0 1 22 16.92Z"/>
+                        </svg>
+                        <span>+371 28 830 685</span>
+                    </a>
+
+                    <!-- LOCATION -->
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query=Maz%C4%81+Krasta+iela+37A%2C+Riga%2C+Latvia"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hidden items-center gap-1.5 transition hover:text-[#ffe3a1] sm:flex"
+                    >
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                        <span>Mazā Krasta iela 37A, Riga, Latvia</span>
+                    </a>
+                </div>
+
+                <!-- SOCIAL ICONS -->
+                <div class="hidden shrink-0 items-center gap-3 sm:flex">
+                    <!-- FACEBOOK -->
+                    <span aria-label="Facebook" title="Facebook" class="flex h-5 w-5 items-center justify-center text-white transition hover:text-[#ffe3a1]">
+                        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
+                            <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z"/>
+                        </svg>
+                    </span>
+
+                    <!-- LINKEDIN -->
+                    <span aria-label="LinkedIn" title="LinkedIn" class="flex h-5 w-5 items-center justify-center text-white transition hover:text-[#ffe3a1]">
+                        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
+                            <path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1a3.6 3.6 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5.1v6.6h-3.4v-5.9c0-1.4 0-3.1-1.9-3.1s-2.1 1.5-2.1 3v6h-3.4V9Z"/>
+                        </svg>
+                    </span>
+
+                    <!-- YOUTUBE -->
+                    <span aria-label="YouTube" title="YouTube" class="flex h-5 w-5 items-center justify-center text-white transition hover:text-[#ffe3a1]">
+                        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
+                            <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.2V8.8l5.6 3.2-5.6 3.2Z"/>
+                        </svg>
+                    </span>
+                </div>
             </div>
         </div>
 
-        <!-- MAIN NAVIGATION -->
-        <header class="w-full border-b border-slate-100 bg-white shadow-sm">
-            <div
-                class="mx-auto flex h-16 w-[92%] max-w-[1450px] items-center justify-between gap-3 md:h-20"
-            >
-                <!-- DYNAMIC LOGO -->
+        <!-- MAIN HEADER -->
+        <header class="border-b border-slate-200/80 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+            <div class="mx-auto flex min-h-[76px] w-[94%] max-w-[1450px] items-center justify-between gap-3 lg:min-h-[82px] lg:gap-5">
+
+                <!-- LOGO -->
                 <RouterLink
                     to="/"
                     class="flex min-w-0 shrink items-center"
@@ -72,97 +117,100 @@ onMounted(async () => {
                         v-if="logoUrl"
                         :key="logoUrl"
                         :src="logoUrl"
-                        alt="Indo Baltic Trade"
-                        class="h-auto max-h-12 w-auto max-w-[210px] object-contain sm:max-w-[260px] lg:max-h-14 lg:max-w-[300px]"
+                        alt="Indo-Baltic Trade SIA"
+                        class="h-auto max-h-12 w-auto max-w-[170px] object-contain sm:max-h-14 sm:max-w-[230px] lg:max-h-[62px] lg:max-w-[260px]"
                     />
                 </RouterLink>
 
                 <!-- DESKTOP NAVIGATION -->
-                <nav class="hidden items-center gap-4 lg:flex xl:gap-7">
+                <nav class="hidden flex-1 items-center justify-center gap-7 lg:flex xl:gap-10">
                     <RouterLink
                         v-for="link in navLinks"
                         :key="link.to"
                         :to="link.to"
-                        class="border-b-2 border-transparent px-1 py-3 text-sm font-extrabold text-[#092c59] transition hover:border-[#ffb900] hover:text-[#d99c00] xl:text-base"
-                        active-class="!border-[#ffb900] !text-[#d99c00]"
-                        exact-active-class="!border-[#ffb900] !text-[#d99c00]"
+                        class="relative whitespace-nowrap py-3 text-[14px] font-semibold text-slate-600 transition-colors duration-200 hover:text-[#94152a] after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-0 after:rounded-full after:bg-[#e6a323] after:transition-all after:duration-300 hover:after:w-full"
+                        active-class="!text-[#94152a] after:!w-full"
+                        exact-active-class="!text-[#94152a] after:!w-full"
                     >
                         {{ link.label }}
                     </RouterLink>
                 </nav>
 
-                <!-- DESKTOP CONTACT BUTTON -->
+                <!-- RIGHT CTA -->
                 <RouterLink
                     to="/contact"
-                    class="hidden shrink-0 rounded-xl bg-[#ffb900] px-4 py-3 text-xs font-extrabold text-[#092c59] shadow-md transition hover:bg-[#092c59] hover:text-white xl:block xl:px-6 xl:text-sm"
+                    class="hidden shrink-0 items-center gap-3 rounded-lg bg-[#94152a] px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[#720d1c] hover:shadow-md lg:inline-flex"
                 >
-                    Get in Touch →
+                    Get in Touch
+                    <span class="text-lg leading-none text-[#f5c45b]">→</span>
                 </RouterLink>
 
-                <!-- MOBILE / TABLET MENU BUTTON -->
+                <!-- MOBILE MENU BUTTON -->
                 <button
                     type="button"
                     @click="menuOpen = !menuOpen"
                     :aria-expanded="menuOpen"
                     aria-label="Toggle navigation menu"
-                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#092c59] transition hover:bg-slate-100 sm:h-10 sm:w-10 lg:hidden"
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-[#94152a] transition hover:border-[#94152a] hover:bg-red-50 lg:hidden"
                 >
                     <svg
                         v-if="!menuOpen"
                         viewBox="0 0 24 24"
-                        class="h-6 w-6 sm:h-7 sm:w-7"
+                        class="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
                         stroke-linecap="round"
                     >
-                        <path d="M3 6h18 M3 12h18 M3 18h18"/>
+                        <path d="M3 6h18M3 12h18M3 18h18"/>
                     </svg>
 
                     <svg
                         v-else
                         viewBox="0 0 24 24"
-                        class="h-6 w-6 sm:h-7 sm:w-7"
+                        class="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
                         stroke-linecap="round"
                     >
-                        <path d="m6 6 12 12 M18 6 6 18"/>
+                        <path d="m6 6 12 12M18 6 6 18"/>
                     </svg>
                 </button>
             </div>
 
-            <!-- MOBILE / TABLET MENU -->
+            <!-- MOBILE NAVIGATION -->
             <div
                 v-if="menuOpen"
-                class="max-h-[70vh] overflow-y-auto border-t border-slate-100 bg-white px-4 py-5 shadow-lg lg:hidden"
+                class="border-t border-slate-100 bg-white px-[3%] py-4 shadow-lg lg:hidden"
             >
-                <nav class="mx-auto flex w-[92%] max-w-[1450px] flex-col gap-4">
+                <nav class="mx-auto flex w-full max-w-[1450px] flex-col gap-1">
                     <RouterLink
                         v-for="link in navLinks"
                         :key="link.to"
                         :to="link.to"
                         @click="menuOpen = false"
-                        class="w-fit border-b-2 border-transparent py-1 text-sm font-bold text-[#092c59] transition hover:text-[#d99c00] sm:text-base"
-                        active-class="!border-[#ffb900] !text-[#d99c00]"
-                        exact-active-class="!border-[#ffb900] !text-[#d99c00]"
+                        class="flex items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-red-50 hover:text-[#94152a]"
+                        active-class="bg-red-50 !text-[#94152a]"
+                        exact-active-class="bg-red-50 !text-[#94152a]"
                     >
                         {{ link.label }}
+                        <span class="text-[#e6a323]">→</span>
                     </RouterLink>
 
                     <RouterLink
                         to="/contact"
                         @click="menuOpen = false"
-                        class="mt-2 rounded-xl bg-[#ffb900] px-5 py-3 text-center text-sm font-extrabold text-[#092c59]"
+                        class="mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#94152a] px-5 py-3 text-center text-sm font-bold text-white transition hover:bg-[#720d1c]"
                     >
-                        Get in Touch →
+                        Get in Touch
+                        <span class="text-[#f5c45b]">→</span>
                     </RouterLink>
                 </nav>
             </div>
         </header>
     </div>
 
-    <!-- SPACE RESERVED FOR FIXED HEADER -->
-    <div class="h-24 w-full md:h-28"></div>
+    <!-- HEADER CONTENT SPACING -->
+    <div class="h-[110px] w-full sm:h-[110px] lg:h-[116px]"></div>
 </template>
