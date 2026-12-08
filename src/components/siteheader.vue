@@ -1,13 +1,31 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 
 const menuOpen = ref(false)
+const logoUrl = ref('')
 
 const navLinks = [
     { label: 'Home', to: '/' },
     { label: 'Services', to: '/services' },
     { label: 'Contact', to: '/contact' },
 ]
+
+onMounted(async () => {
+    try {
+        const response = await fetch('/website-settings-data', {
+            cache: 'no-store',
+        })
+
+        if (!response.ok) {
+            throw new Error('Unable to load website settings')
+        }
+
+        const settings = await response.json()
+        logoUrl.value = settings.logo || ''
+    } catch (error) {
+        console.error('Website logo loading error:', error)
+    }
+})
 </script>
 
 <template>
@@ -44,30 +62,19 @@ const navLinks = [
             <div
                 class="mx-auto flex h-16 w-[92%] max-w-[1450px] items-center justify-between gap-3 md:h-20"
             >
-                <!-- LOGO -->
+                <!-- DYNAMIC LOGO -->
                 <RouterLink
                     to="/"
-                    class="flex min-w-0 shrink items-center gap-2 sm:gap-3"
+                    class="flex min-w-0 shrink items-center"
                     @click="menuOpen = false"
                 >
-                    <svg
-                        viewBox="0 0 100 65"
-                        class="h-9 w-12 shrink-0 sm:h-11 sm:w-16 lg:h-12 lg:w-[70px]"
-                        fill="none"
-                    >
-                        <path d="M5 43 Q35 -5 95 5 Q45 10 5 43Z" fill="#092c59"/>
-                        <path d="M5 49 Q43 8 95 14 Q45 22 5 49Z" fill="#f8b914"/>
-                        <path d="M7 56 Q48 23 86 25 Q44 34 7 56Z" fill="#f8b914"/>
-                    </svg>
-
-                    <div class="min-w-0">
-                        <div class="whitespace-nowrap text-[11px] font-black leading-tight tracking-tight text-[#092c59] min-[380px]:text-xs sm:text-base md:text-lg lg:text-xl">
-                            INDO-BALTIC TRADE
-                        </div>
-                        <div class="mt-1 text-[8px] font-bold tracking-[0.3rem] text-[#092c59] sm:text-[10px]">
-                            S I A
-                        </div>
-                    </div>
+                    <img
+                        v-if="logoUrl"
+                        :key="logoUrl"
+                        :src="logoUrl"
+                        alt="Indo Baltic Trade"
+                        class="h-auto max-h-12 w-auto max-w-[210px] object-contain sm:max-w-[260px] lg:max-h-14 lg:max-w-[300px]"
+                    />
                 </RouterLink>
 
                 <!-- DESKTOP NAVIGATION -->

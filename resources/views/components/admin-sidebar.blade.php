@@ -1,8 +1,27 @@
+@php
+    $websiteSettings = \App\Models\WebsiteSetting::first();
+@endphp
 
 <aside class="sidebar" id="sidebar">
 
     <div class="brand">
-        <div class="brand-logo">IB</div>
+        @if($websiteSettings && $websiteSettings->logo)
+            <img
+                src="{{ asset('storage/' . $websiteSettings->logo) }}"
+                alt="Indo-Baltic Trade"
+                style="
+                    width: 42px;
+                    height: 42px;
+                    object-fit: contain;
+                    background: transparent;
+                    border: none;
+                    padding: 0;
+                    display: block;
+                "
+            >
+        @else
+            <div class="brand-logo">IB</div>
+        @endif
 
         <div>
             <div class="brand-name">INDO-BALTIC</div>
@@ -35,7 +54,9 @@
         <span class="nav-text">Enquiries</span>
     </a>
 
-    <a href="#settings" title="Website Settings">
+    <a href="{{ route('admin.website-settings.index') }}"
+       class="{{ request()->routeIs('admin.website-settings.*') ? 'active' : '' }}"
+       title="Website Settings">
         <span class="nav-icon">⚙</span>
         <span class="nav-text">Website Settings</span>
     </a>

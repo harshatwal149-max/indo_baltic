@@ -1,11 +1,29 @@
-
 <script setup>
+import { ref, onMounted } from 'vue'
+
+const logoUrl = ref('')
+
 const navLinks = [
     { label: 'Home', to: '/' },
     { label: 'About Us', to: '/' },
     { label: 'Our Services', to: '/services' },
     { label: 'Contact Us', to: '/contact' },
 ]
+
+onMounted(async () => {
+    try {
+        const response = await fetch('/website-settings-data')
+
+        if (!response.ok) {
+            throw new Error('Unable to load website settings')
+        }
+
+        const settings = await response.json()
+        logoUrl.value = settings.logo || ''
+    } catch (error) {
+        console.error('Website logo loading error:', error)
+    }
+})
 </script>
 
 <template>
@@ -16,23 +34,13 @@ const navLinks = [
 
             <!-- COLUMN 1: LOGO & ABOUT -->
             <div>
-                <RouterLink to="/" class="mb-6 inline-flex items-center gap-3">
-                    <div class="flex h-12 w-16 shrink-0 items-center">
-                        <svg viewBox="0 0 100 65" class="w-full">
-                            <path d="M5 43 Q35 -5 95 5 Q45 10 5 43Z" fill="#ffffff"/>
-                            <path d="M5 49 Q43 8 95 14 Q45 22 5 49Z" fill="#ffb900"/>
-                            <path d="M7 56 Q48 23 86 25 Q44 34 7 56Z" fill="#ffb900"/>
-                        </svg>
-                    </div>
-
-                    <div>
-                        <div class="whitespace-nowrap text-lg font-black tracking-tight sm:text-xl">
-                            INDO-BALTIC TRADE
-                        </div>
-                        <div class="text-xs font-bold tracking-[0.45rem]">
-                            S I A
-                        </div>
-                    </div>
+                <RouterLink to="/" class="mb-6 inline-flex items-center">
+                    <img
+                        v-if="logoUrl"
+                        :src="logoUrl"
+                        alt="Indo-Baltic Trade"
+                        class="h-auto max-h-14 w-auto max-w-[260px] object-contain"
+                    />
                 </RouterLink>
 
                 <p class="max-w-sm text-sm leading-7 text-slate-300">

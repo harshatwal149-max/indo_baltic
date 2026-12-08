@@ -1,18 +1,35 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\WebsiteSettingController;
 use App\Http\Controllers\ContactController;
 use App\Models\Service;
 use App\Models\Enquiry;
+use App\Models\WebsiteSetting;
 
 // Default Laravel authentication redirect
 Route::get('/login', function () {
     return redirect()->route('admin.login');
 })->name('login');
+
+// Website Settings Data for Vue Frontend
+Route::get('/website-settings-data', function () {
+    $settings = WebsiteSetting::first();
+
+    return response()->json([
+        'logo' => $settings && $settings->logo
+            ? Storage::disk('public')->url($settings->logo)
+            : null,
+
+        'favicon' => $settings && $settings->favicon
+            ? Storage::disk('public')->url($settings->favicon)
+            : null,
+    ]);
+})->name('website-settings.data');
 
 // Frontend Vue Pages
 Route::get('/', function () {
@@ -59,6 +76,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     // Enquiries Management CRUD
     Route::resource('/enquiries', EnquiryController::class);
+
+    // Website Settings
+    Route::get('/website-settings', [WebsiteSettingController::class, 'index'])
+        ->name('website-settings.index');
+
+    Route::post('/website-settings', [WebsiteSettingController::class, 'update'])
+        ->name('website-settings.update');
 
     // Admin Logout
     Route::post('/logout', [AuthController::class, 'logout'])
