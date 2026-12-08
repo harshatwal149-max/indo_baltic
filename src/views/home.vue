@@ -1,3 +1,4 @@
+
 <script setup>
 import SiteHeader from '../components/siteheader.vue'
 import SiteFooter from '../components/sitefooter.vue'
@@ -63,13 +64,6 @@ const benefits = [
   { icon: 'shield', title: 'Transparent', sub: '& Trustworthy' },
   { icon: 'headphones', title: 'Dedicated', sub: 'Support' },
   { icon: 'chart', title: 'Growing', sub: 'Together' }
-]
-
-const aboutPoints = [
-  { icon: 'globe', text: 'International Business Bridge' },
-  { icon: 'shield', text: 'Professional & Reliable Services' },
-  { icon: 'handshake', text: 'Client-Centric Approach' },
-  { icon: 'pin', text: 'Based in Riga, Latvia' }
 ]
 
 const news = [
@@ -205,7 +199,6 @@ const photo = (id, width = 900) =>
     <section id="why-choose-us" class="bg-[#092c59] px-4 py-10 text-white sm:px-5 sm:py-12">
       <div class="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-7 md:grid-cols-5 md:gap-5">
 
-        <!-- Heading: full width on mobile, first column on desktop -->
         <div class="md:col-span-1">
           <h2 class="text-2xl font-black sm:text-3xl lg:text-4xl">
             Why Choose Us?
@@ -218,7 +211,6 @@ const photo = (id, width = 900) =>
           <div class="mt-3 h-1 w-20 bg-[#ffb900]"></div>
         </div>
 
-        <!-- Benefits: 2 columns on mobile, 4 on tablet and desktop -->
         <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:col-span-4 md:gap-5">
           <div
             v-for="benefit in benefits"
@@ -255,7 +247,6 @@ const photo = (id, width = 900) =>
     <!-- PROMOTIONAL BANNER -->
     <section class="overflow-hidden bg-[#edf3fa]">
       <div class="grid grid-cols-1 lg:grid-cols-[35%_65%]">
-        <!-- Image on the left -->
         <div class="relative min-h-[240px] overflow-hidden sm:min-h-[300px] lg:min-h-[360px]">
           <img
             :src="photo('photo-1578575437130-527eed3abbec', 1200)"
@@ -265,7 +256,6 @@ const photo = (id, width = 900) =>
           />
         </div>
 
-        <!-- Content on the right -->
         <div class="flex items-center justify-between gap-6 px-6 py-10 sm:px-10 lg:px-12 xl:px-16">
           <div class="max-w-2xl">
             <h2 class="text-2xl font-black leading-tight text-[#092c59] sm:text-3xl">
@@ -301,66 +291,60 @@ const photo = (id, width = 900) =>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="grid items-stretch gap-0 bg-white lg:grid-cols-[60%_40%]">
-      <!-- Content on the left -->
-      <div class="order-2 grid items-center gap-8 px-5 py-10 sm:px-7 md:grid-cols-[1fr_220px] md:px-10 lg:order-1 lg:px-12 xl:px-16">
-        <div>
-          <p class="flex items-center gap-2 text-sm font-extrabold">
-            <span class="h-3 w-3 shrink-0 rounded-full bg-[#ffb900]"></span>
-            About Indo-Baltic Trade, SIA
-          </p>
+    <!-- ABOUT: 50% IMAGE LEFT + 50% CONTENT RIGHT -->
+   
+<!-- ABOUT: 50% CONTENT LEFT + 50% IMAGE RIGHT -->
+<section id="about" class="grid grid-cols-1 items-stretch bg-white lg:grid-cols-2">
 
-          <h2 class="mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-4xl xl:text-5xl">
-            Your Trusted Partner<br />in Europe
-          </h2>
+  <!-- Content on the left -->
+  <div class="order-1 flex items-center px-6 py-10 sm:px-10 sm:py-14 lg:px-12 xl:px-16">
+    <div class="w-full max-w-2xl">
 
-          <p class="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
-            We are a Latvia-based company, providing reliable and professional services
-            in international trade, hospitality, e-commerce, immigration and employment.
-            Our goal is to bridge opportunities between Europe and Asia with integrity,
-            expertise and customer focus.
-          </p>
+      <p class="flex items-center gap-2 text-sm font-extrabold">
+        <span class="h-3 w-3 shrink-0 rounded-full bg-[#ffb900]"></span>
+        About Indo-Baltic Trade, SIA
+      </p>
 
-          <RouterLink
-            to="/contact"
-            class="mt-6 inline-flex items-center rounded-xl bg-[#ffb900] px-5 py-3 text-sm font-extrabold text-[#092c59] shadow transition hover:bg-[#092c59] hover:text-white"
-          >
-            Know More About Us
-            <svg viewBox="0 0 24 24" class="ml-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-              <path :d="iconPaths.arrow" />
-            </svg>
-          </RouterLink>
-        </div>
+      <h2 class="mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-4xl xl:text-5xl">
+        Your Trusted Partner<br />in Europe
+      </h2>
 
-        <div class="grid grid-cols-1 gap-4 border-l border-slate-200 pl-5 sm:grid-cols-2 md:grid-cols-1">
-          <div
-            v-for="item in aboutPoints"
-            :key="item.text"
-            class="flex items-center gap-3 text-sm font-semibold leading-5"
-          >
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm">
-              <svg viewBox="0 0 24 24" class="h-5 w-5 text-[#092c59]" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path :d="iconPaths[item.icon]" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-            <span>{{ item.text }}</span>
-          </div>
-        </div>
-      </div>
+      <p class="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
+        We are a Latvia-based company, providing reliable and professional services
+        in international trade, hospitality, e-commerce, immigration and employment.
+        Our goal is to bridge opportunities between Europe and Asia with integrity,
+        expertise and customer focus.
+      </p>
 
-      <!-- Image on the right -->
-      <div class="relative order-1 min-h-[260px] overflow-hidden sm:min-h-[340px] lg:order-2 lg:min-h-[460px]">
-        <img
-          src="https://images.pexels.com/photos/33830451/pexels-photo-33830451.jpeg?auto=compress&cs=tinysrgb&w=1400"
-          alt="Riga Latvia historic city architecture"
-          class="absolute inset-0 h-full w-full object-cover object-center"
-          loading="lazy"
-        />
-        <div class="absolute inset-y-0 left-0 w-5 -skew-x-12 bg-[#ffb900] sm:w-7"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-[#092c59]/10 via-transparent to-transparent"></div>
-      </div>
-    </section>
+      <RouterLink
+        to="/contact"
+        class="mt-6 inline-flex items-center rounded-xl bg-[#ffb900] px-5 py-3 text-sm font-extrabold text-[#092c59] shadow transition hover:bg-[#092c59] hover:text-white"
+      >
+        Know More About Us
+        <svg viewBox="0 0 24 24" class="ml-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+          <path :d="iconPaths.arrow" />
+        </svg>
+      </RouterLink>
+
+    </div>
+  </div>
+
+  <!-- Image on the right -->
+  <div class="relative order-2 min-h-[260px] overflow-hidden sm:min-h-[340px] lg:min-h-[460px]">
+    <img
+      src="https://images.pexels.com/photos/33830451/pexels-photo-33830451.jpeg?auto=compress&cs=tinysrgb&w=1400"
+      alt="Riga Latvia historic city architecture"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+      loading="lazy"
+    />
+
+    <div class="absolute inset-y-0 left-0 w-5 -skew-x-12 bg-[#ffb900] sm:w-7"></div>
+
+    <div class="absolute inset-0 bg-gradient-to-l from-[#092c59]/10 via-transparent to-transparent"></div>
+  </div>
+
+</section>
+
 
     <!-- NEWS -->
     <section id="news" class="mx-auto max-w-[1450px] px-4 py-7 sm:px-5 md:px-8">
