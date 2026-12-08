@@ -201,63 +201,6 @@ const photo = (id, width = 900) =>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="grid items-stretch gap-0 lg:grid-cols-[40%_60%]">
-      <div class="relative min-h-[270px] overflow-hidden">
-        <img
-          src="https://images.pexels.com/photos/33830451/pexels-photo-33830451.jpeg?auto=compress&cs=tinysrgb&w=1000"
-          alt="Riga Latvia historic city architecture"
-          class="absolute inset-0 h-full w-full object-cover"
-        />
-        <div class="absolute inset-y-0 right-0 w-8 skew-x-[-12deg] bg-[#ffb900]"></div>
-      </div>
-
-      <div class="grid items-center gap-7 px-5 py-9 sm:px-6 md:grid-cols-[1fr_210px] md:px-9">
-        <div>
-          <p class="flex items-center gap-2 text-sm font-extrabold">
-            <span class="h-3 w-3 rounded-full bg-[#ffb900]"></span>
-            About Indo-Baltic Trade, SIA
-          </p>
-
-          <h2 class="mt-3 text-3xl font-black leading-tight md:text-4xl">
-            Your Trusted Partner<br />in Europe
-          </h2>
-
-          <p class="mt-4 text-sm leading-6 text-slate-700">
-            We are a Latvia-based company, providing reliable and professional services
-            in international trade, hospitality, e-commerce, immigration and employment.
-            Our goal is to bridge opportunities between Europe and Asia with integrity,
-            expertise and customer focus.
-          </p>
-
-          <RouterLink
-            to="/contact"
-            class="mt-5 inline-block rounded-xl bg-[#ffb900] px-5 py-3 text-xs font-extrabold shadow hover:bg-[#092c59] hover:text-white"
-          >
-            Know More About Us
-            <svg viewBox="0 0 24 24" class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-              <path :d="iconPaths.arrow" />
-            </svg>
-          </RouterLink>
-        </div>
-
-        <div class="space-y-4 border-l border-slate-200 pl-5">
-          <div
-            v-for="item in aboutPoints"
-            :key="item.text"
-            class="flex items-center gap-3 text-xs font-semibold leading-5"
-          >
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 shadow-sm">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path :d="iconPaths[item.icon]" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-            {{ item.text }}
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- WHY CHOOSE US -->
     <section id="why-choose-us" class="bg-[#092c59] px-4 py-10 text-white sm:px-5 sm:py-12">
       <div class="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-7 md:grid-cols-5 md:gap-5">
@@ -310,38 +253,112 @@ const photo = (id, width = 900) =>
     </section>
 
     <!-- PROMOTIONAL BANNER -->
-    <section class="relative overflow-hidden bg-[#edf3fa]">
-      <div class="grid min-h-[210px] lg:grid-cols-[35%_65%]">
-        <img
-          :src="photo('photo-1578575437130-527eed3abbec', 900)"
-          alt="International cargo shipping"
-          class="h-full min-h-[210px] w-full object-cover"
-        />
+    <section class="overflow-hidden bg-[#edf3fa]">
+      <div class="grid grid-cols-1 lg:grid-cols-[35%_65%]">
+        <!-- Image on the left -->
+        <div class="relative min-h-[240px] overflow-hidden sm:min-h-[300px] lg:min-h-[360px]">
+          <img
+            :src="photo('photo-1578575437130-527eed3abbec', 1200)"
+            alt="International cargo shipping"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+            loading="lazy"
+          />
+        </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-5 px-5 py-9 sm:px-6 md:px-10">
-          <div class="max-w-xl">
-            <h2 class="text-2xl font-black">Grow Your Business Across Borders</h2>
+        <!-- Content on the right -->
+        <div class="flex items-center justify-between gap-6 px-6 py-10 sm:px-10 lg:px-12 xl:px-16">
+          <div class="max-w-2xl">
+            <h2 class="text-2xl font-black leading-tight text-[#092c59] sm:text-3xl">
+              Grow Your Business Across Borders
+            </h2>
 
-            <p class="mt-2 text-sm leading-6 text-slate-700">
+            <p class="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
               From international trade to digital solutions, we help you explore new
               markets and unlock opportunities in Europe and beyond.
             </p>
 
             <RouterLink
               to="/contact"
-              class="mt-4 inline-block rounded-xl bg-[#ffb900] px-6 py-3 text-xs font-extrabold hover:bg-[#092c59] hover:text-white"
+              class="mt-6 inline-flex items-center rounded-xl bg-[#ffb900] px-7 py-3.5 text-sm font-extrabold text-[#092c59] transition hover:bg-[#092c59] hover:text-white"
             >
               Contact Our Team
-              <svg viewBox="0 0 24 24" class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+              <svg viewBox="0 0 24 24" class="ml-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
                 <path :d="iconPaths.arrow" />
               </svg>
             </RouterLink>
           </div>
 
-          <svg viewBox="0 0 24 24" class="hidden h-20 w-20 text-[#a8c4e2] xl:block" fill="none" stroke="currentColor" stroke-width="1.2">
+          <svg
+            viewBox="0 0 24 24"
+            class="hidden h-20 w-20 shrink-0 text-[#a8c4e2] xl:block"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.2"
+          >
             <path :d="iconPaths.globe" />
           </svg>
         </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="grid items-stretch gap-0 bg-white lg:grid-cols-[60%_40%]">
+      <!-- Content on the left -->
+      <div class="order-2 grid items-center gap-8 px-5 py-10 sm:px-7 md:grid-cols-[1fr_220px] md:px-10 lg:order-1 lg:px-12 xl:px-16">
+        <div>
+          <p class="flex items-center gap-2 text-sm font-extrabold">
+            <span class="h-3 w-3 shrink-0 rounded-full bg-[#ffb900]"></span>
+            About Indo-Baltic Trade, SIA
+          </p>
+
+          <h2 class="mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-4xl xl:text-5xl">
+            Your Trusted Partner<br />in Europe
+          </h2>
+
+          <p class="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
+            We are a Latvia-based company, providing reliable and professional services
+            in international trade, hospitality, e-commerce, immigration and employment.
+            Our goal is to bridge opportunities between Europe and Asia with integrity,
+            expertise and customer focus.
+          </p>
+
+          <RouterLink
+            to="/contact"
+            class="mt-6 inline-flex items-center rounded-xl bg-[#ffb900] px-5 py-3 text-sm font-extrabold text-[#092c59] shadow transition hover:bg-[#092c59] hover:text-white"
+          >
+            Know More About Us
+            <svg viewBox="0 0 24 24" class="ml-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+              <path :d="iconPaths.arrow" />
+            </svg>
+          </RouterLink>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 border-l border-slate-200 pl-5 sm:grid-cols-2 md:grid-cols-1">
+          <div
+            v-for="item in aboutPoints"
+            :key="item.text"
+            class="flex items-center gap-3 text-sm font-semibold leading-5"
+          >
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm">
+              <svg viewBox="0 0 24 24" class="h-5 w-5 text-[#092c59]" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path :d="iconPaths[item.icon]" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>{{ item.text }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image on the right -->
+      <div class="relative order-1 min-h-[260px] overflow-hidden sm:min-h-[340px] lg:order-2 lg:min-h-[460px]">
+        <img
+          src="https://images.pexels.com/photos/33830451/pexels-photo-33830451.jpeg?auto=compress&cs=tinysrgb&w=1400"
+          alt="Riga Latvia historic city architecture"
+          class="absolute inset-0 h-full w-full object-cover object-center"
+          loading="lazy"
+        />
+        <div class="absolute inset-y-0 left-0 w-5 -skew-x-12 bg-[#ffb900] sm:w-7"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#092c59]/10 via-transparent to-transparent"></div>
       </div>
     </section>
 
