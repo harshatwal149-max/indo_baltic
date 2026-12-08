@@ -12,55 +12,56 @@ const navLinks = [
 
 <template>
     <!-- FIXED HEADER WRAPPER -->
-    <div
-        class="fixed inset-x-0 top-0 z-50 w-full"
-        style="-webkit-text-size-adjust: 100%; text-size-adjust: 100%;"
-    >
+    <div class="fixed inset-x-0 top-0 z-50 w-full">
 
         <!-- TOP CONTACT BAR -->
-        <div class="h-9 bg-[#092c59] px-3 text-white sm:px-6">
+        <div class="bg-[#092c59] py-2.5 text-white">
             <div
-                class="mx-auto flex h-full max-w-[1450px] items-center justify-between gap-3 whitespace-nowrap text-[10px] font-semibold sm:text-xs"
+                class="mx-auto grid w-[92%] grid-cols-2 items-center gap-x-3 gap-y-2 text-[11px] font-semibold sm:flex sm:justify-between sm:gap-5 sm:text-xs"
             >
+                <!-- EMAIL -->
                 <a
                     href="mailto:info@indobaltictrade.lv"
-                    class="min-w-0 truncate transition hover:text-[#ffb900]"
+                    class="whitespace-nowrap hover:text-[#ffb900]"
                 >
                     info@indobaltictrade.lv
                 </a>
 
+                <!-- PHONE -->
                 <a
                     href="tel:+37128830685"
-                    class="shrink-0 transition hover:text-[#ffb900]"
+                    class="whitespace-nowrap text-right hover:text-[#ffb900] sm:text-center"
                 >
                     +371 28 830 685
                 </a>
 
-                <!-- Address: desktop/tablet only -->
-                <span class="hidden shrink-0 text-right md:block">
+                <!-- ADDRESS -->
+                <span
+                    class="col-span-2 text-center text-[10px] font-medium sm:col-span-1 sm:text-xs"
+                >
                     Mazā Krasta iela 37A, Riga, Latvia
                 </span>
             </div>
         </div>
 
-        <!-- MAIN NAVIGATION -->
-        <header class="border-b border-slate-200 bg-white shadow-md">
+        <!-- MAIN NAVIGATION HEADER -->
+        <header class="border-b border-slate-100 bg-white shadow-sm">
             <div
-                class="mx-auto flex h-[68px] max-w-[1450px] items-center justify-between gap-3 px-3 sm:h-[76px] sm:px-6 lg:px-8"
+                class="mx-auto flex w-[92%] items-center justify-between gap-3 py-3"
             >
-
                 <!-- LOGO -->
                 <RouterLink
                     to="/"
-                    class="flex min-w-0 shrink items-center gap-2"
+                    class="flex min-w-0 items-center gap-2"
                     @click="menuOpen = false"
                 >
-                    <div class="h-9 w-10 shrink-0 sm:h-12 sm:w-16">
+                    <div
+                        class="flex h-10 w-12 shrink-0 items-center sm:h-12 sm:w-16"
+                    >
                         <svg
                             viewBox="0 0 100 65"
-                            class="h-full w-full"
+                            class="w-full"
                             fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
                         >
                             <path
                                 d="M5 43 Q35 -5 95 5 Q45 10 5 43Z"
@@ -79,26 +80,28 @@ const navLinks = [
 
                     <div class="min-w-0">
                         <div
-                            class="whitespace-nowrap text-[11px] font-black leading-tight tracking-tight text-[#092c59] min-[380px]:text-sm sm:text-lg lg:text-xl"
+                            class="whitespace-nowrap text-xs font-black leading-5 tracking-tight min-[380px]:text-sm sm:text-lg lg:text-xl"
                         >
                             INDO-BALTIC TRADE
                         </div>
 
-                        <div class="mt-1 text-[8px] font-bold tracking-[0.3rem] text-[#092c59] sm:text-[10px]">
+                        <div
+                            class="text-[10px] font-bold tracking-[0.3rem]"
+                        >
                             S I A
                         </div>
                     </div>
                 </RouterLink>
 
                 <!-- DESKTOP NAVIGATION -->
-                <nav class="hidden items-center gap-2 lg:flex">
+                <nav class="hidden items-center gap-7 lg:flex">
                     <RouterLink
                         v-for="link in navLinks"
                         :key="link.to"
                         :to="link.to"
-                        class="rounded-lg px-4 py-3 text-[15px] font-bold text-[#092c59] transition duration-200 hover:bg-[#fff7df] hover:text-[#d99c00]"
-                        active-class="!bg-[#fff7df] !text-[#d99c00]"
-                        exact-active-class="!bg-[#fff7df] !text-[#d99c00]"
+                        class="border-b-2 border-transparent px-1 py-3 text-sm font-extrabold transition hover:border-[#ffb900] hover:text-[#d99c00] xl:text-base"
+                        active-class="!border-[#ffb900] !text-[#d99c00]"
+                        exact-active-class="!border-[#ffb900] !text-[#d99c00]"
                     >
                         {{ link.label }}
                     </RouterLink>
@@ -107,12 +110,12 @@ const navLinks = [
                 <!-- DESKTOP CONTACT BUTTON -->
                 <RouterLink
                     to="/contact"
-                    class="hidden shrink-0 rounded-xl bg-[#ffb900] px-5 py-3 text-sm font-extrabold text-[#092c59] shadow-md transition duration-200 hover:bg-[#092c59] hover:text-white lg:block"
+                    class="hidden shrink-0 rounded-xl bg-[#ffb900] px-5 py-3 text-sm font-extrabold text-[#092c59] shadow-md transition hover:bg-[#092c59] hover:text-white lg:block"
                 >
                     Get in Touch →
                 </RouterLink>
 
-                <!-- MOBILE / TABLET MENU BUTTON -->
+                <!-- MOBILE MENU BUTTON -->
                 <button
                     type="button"
                     @click="menuOpen = !menuOpen"
@@ -120,10 +123,11 @@ const navLinks = [
                     :aria-expanded="menuOpen"
                     aria-label="Toggle navigation menu"
                 >
+                    <!-- MENU ICON -->
                     <svg
                         v-if="!menuOpen"
                         viewBox="0 0 24 24"
-                        class="h-6 w-6 sm:h-7 sm:w-7"
+                        class="h-7 w-7"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
@@ -132,10 +136,11 @@ const navLinks = [
                         <path d="M3 6h18 M3 12h18 M3 18h18" />
                     </svg>
 
+                    <!-- CLOSE ICON -->
                     <svg
                         v-else
                         viewBox="0 0 24 24"
-                        class="h-6 w-6 sm:h-7 sm:w-7"
+                        class="h-7 w-7"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
@@ -146,20 +151,21 @@ const navLinks = [
                 </button>
             </div>
 
-            <!-- MOBILE DROPDOWN -->
+            <!-- MOBILE DROPDOWN MENU -->
             <div
                 v-if="menuOpen"
-                class="border-t border-slate-200 bg-white px-4 py-4 shadow-lg lg:hidden"
+                class="border-t border-slate-100 bg-white px-5 py-5 shadow-lg lg:hidden"
             >
-                <nav class="mx-auto flex max-w-[1450px] flex-col gap-2">
+                <nav
+                    class="mx-auto flex w-[92%] flex-col gap-4"
+                >
                     <RouterLink
                         v-for="link in navLinks"
                         :key="link.to"
                         :to="link.to"
                         @click="menuOpen = false"
-                        class="rounded-lg px-4 py-3 text-base font-bold text-[#092c59] transition hover:bg-[#fff7df] hover:text-[#d99c00]"
-                        active-class="!bg-[#fff7df] !text-[#d99c00]"
-                        exact-active-class="!bg-[#fff7df] !text-[#d99c00]"
+                        class="text-sm font-bold text-[#092c59] transition hover:text-[#d99c00]"
+                        active-class="!text-[#d99c00]"
                     >
                         {{ link.label }}
                     </RouterLink>
@@ -167,7 +173,7 @@ const navLinks = [
                     <RouterLink
                         to="/contact"
                         @click="menuOpen = false"
-                        class="mt-2 rounded-xl bg-[#ffb900] px-5 py-3 text-center text-sm font-extrabold text-[#092c59] transition hover:bg-[#092c59] hover:text-white"
+                        class="mt-1 rounded-xl bg-[#ffb900] px-5 py-3 text-center text-sm font-extrabold text-[#092c59] transition hover:bg-[#092c59] hover:text-white"
                     >
                         Get in Touch →
                     </RouterLink>
@@ -177,5 +183,5 @@ const navLinks = [
     </div>
 
     <!-- SPACE RESERVED FOR FIXED HEADER -->
-    <div class="h-[104px] sm:h-[112px]"></div>
+    <div class="h-[116px] sm:h-[104px]"></div>
 </template>
