@@ -1,4 +1,3 @@
-
 <script setup>
 import SiteHeader from '../components/siteheader.vue'
 import SiteFooter from '../components/sitefooter.vue'
@@ -195,10 +194,11 @@ const photo = (id, width = 900) =>
       </div>
     </section>
 
-
-    <!-- PROMOTIONAL BANNER -->
+    <!-- PROMOTIONAL BANNER: EXACT 50% IMAGE + 50% CONTENT -->
     <section class="overflow-hidden bg-[#edf3fa]">
-      <div class="grid grid-cols-1 lg:grid-cols-[35%_65%]">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+
+        <!-- LEFT IMAGE: 50% -->
         <div class="relative min-h-[240px] overflow-hidden sm:min-h-[300px] lg:min-h-[360px]">
           <img
             :src="photo('photo-1578575437130-527eed3abbec', 1200)"
@@ -208,7 +208,8 @@ const photo = (id, width = 900) =>
           />
         </div>
 
-        <div class="flex items-center justify-between gap-6 px-6 py-10 sm:px-10 lg:px-12 xl:px-16">
+        <!-- RIGHT CONTENT: 50% -->
+        <div class="flex items-center px-6 py-10 sm:px-10 lg:px-12 xl:px-16">
           <div class="max-w-2xl">
             <h2 class="text-2xl font-black leading-tight text-[#092c59] sm:text-3xl">
               Grow Your Business Across Borders
@@ -229,87 +230,86 @@ const photo = (id, width = 900) =>
               </svg>
             </RouterLink>
           </div>
-
-          <svg
-            viewBox="0 0 24 24"
-            class="hidden h-20 w-20 shrink-0 text-[#a8c4e2] xl:block"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.2"
-          >
-            <path :d="iconPaths.globe" />
-          </svg>
         </div>
+
       </div>
     </section>
 
-    <!-- ABOUT: 50% IMAGE LEFT + 50% CONTENT RIGHT -->
-   
-<!-- ABOUT: 50% CONTENT LEFT + 50% IMAGE RIGHT -->
-<section id="about" class="grid grid-cols-1 items-stretch bg-white lg:grid-cols-2">
+    <!-- THIN DARK BLUE DIVIDER BETWEEN TWO IMAGE SECTIONS -->
+    <div class="h-[2px] w-full bg-[#092c59]"></div>
 
-  <!-- Content on the left -->
-  <div class="order-1 flex items-center px-6 py-10 sm:px-10 sm:py-14 lg:px-12 xl:px-16">
-    <div class="w-full max-w-2xl">
+    <!-- ABOUT: 50% CONTENT LEFT + 50% IMAGE RIGHT -->
+    <section id="about" class="grid grid-cols-1 items-stretch bg-white lg:grid-cols-2">
 
-      <p class="flex items-center gap-2 text-sm font-extrabold">
-        <span class="h-3 w-3 shrink-0 rounded-full bg-[#ffb900]"></span>
-        About Indo-Baltic Trade, SIA
-      </p>
+      <!-- Content on the left -->
+      <div class="order-1 flex items-center px-6 py-10 sm:px-10 sm:py-14 lg:px-12 xl:px-16">
+        <div class="w-full max-w-2xl">
 
-      <h2 class="mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-4xl xl:text-5xl">
-        Your Trusted Partner<br />in Europe
-      </h2>
+          <p class="flex items-center gap-2 text-sm font-extrabold">
+            <span class="h-3 w-3 shrink-0 rounded-full bg-[#ffb900]"></span>
+            About Indo-Baltic Trade, SIA
+          </p>
 
-      <p class="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-        We are a Latvia-based company, providing reliable and professional services
-        in international trade, hospitality, e-commerce, immigration and employment.
-        Our goal is to bridge opportunities between Europe and Asia with integrity,
-        expertise and customer focus.
-      </p>
+          <h2 class="mt-3 text-3xl font-black leading-tight sm:text-4xl lg:text-4xl xl:text-5xl">
+            Your Trusted Partner<br />in Europe
+          </h2>
 
-      <RouterLink
-        to="/contact"
-        class="mt-6 inline-flex items-center rounded-xl bg-[#ffb900] px-5 py-3 text-sm font-extrabold text-[#092c59] shadow transition hover:bg-[#092c59] hover:text-white"
-      >
-        Know More About Us
-        <svg viewBox="0 0 24 24" class="ml-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-          <path :d="iconPaths.arrow" />
-        </svg>
-      </RouterLink>
+          <p class="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
+            We are a Latvia-based company, providing reliable and professional services
+            in international trade, hospitality, e-commerce, immigration and employment.
+            Our goal is to bridge opportunities between Europe and Asia with integrity,
+            expertise and customer focus.
+          </p>
 
-    </div>
-  </div>
+          <RouterLink
+            to="/contact"
+            class="mt-6 inline-flex items-center rounded-xl bg-[#ffb900] px-5 py-3 text-sm font-extrabold text-[#092c59] shadow transition hover:bg-[#092c59] hover:text-white"
+          >
+            Know More About Us
+            <svg viewBox="0 0 24 24" class="ml-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+              <path :d="iconPaths.arrow" />
+            </svg>
+          </RouterLink>
 
-  <!-- Image on the right -->
-  <div class="relative order-2 min-h-[260px] overflow-hidden sm:min-h-[340px] lg:min-h-[460px]">
-    <img
-      src="https://images.pexels.com/photos/33830451/pexels-photo-33830451.jpeg?auto=compress&cs=tinysrgb&w=1400"
-      alt="Riga Latvia historic city architecture"
-      class="absolute inset-0 h-full w-full object-cover object-center"
-      loading="lazy"
-    />
+        </div>
+      </div>
 
-    <div class="absolute inset-y-0 left-0 w-5 -skew-x-12 bg-[#ffb900] sm:w-7"></div>
+      <!-- Image on the right -->
+      <div class="relative order-2 min-h-[260px] overflow-hidden sm:min-h-[340px] lg:min-h-[460px]">
+        <img
+          src="https://images.pexels.com/photos/33830451/pexels-photo-33830451.jpeg?auto=compress&cs=tinysrgb&w=1400"
+          alt="Riga Latvia historic city architecture"
+          class="absolute inset-0 h-full w-full object-cover object-center"
+          loading="lazy"
+        />
 
-    <div class="absolute inset-0 bg-gradient-to-l from-[#092c59]/10 via-transparent to-transparent"></div>
-  </div>
+        <div class="absolute inset-y-0 left-0 w-5 -skew-x-12 bg-[#ffb900] sm:w-7"></div>
 
-</section>
+        <div class="absolute inset-0 bg-gradient-to-l from-[#092c59]/10 via-transparent to-transparent"></div>
+      </div>
 
+    </section>
 
-    <!-- WHY CHOOSE US: COMPACT BENEFITS STRIP -->
-    <section id="why-choose-us" class="border-y border-slate-200 bg-[#f3f6fa] px-4 py-6 sm:px-5 sm:py-7">
-      <div class="mx-auto grid max-w-[1450px] grid-cols-2 md:grid-cols-4">
+    <!-- WHY CHOOSE US: BLUE & YELLOW SVG DESIGN -->
+    <section id="why-choose-us" class="bg-[#092c59] px-5 py-6 text-white">
+      <div class="mx-auto grid max-w-[1450px] grid-cols-2 items-center gap-4 sm:grid-cols-4 md:grid-cols-5 sm:gap-5">
+
+        <!-- Heading -->
+        <div class="col-span-2 text-center sm:col-span-4 md:col-span-1 md:text-left">
+          <h2 class="text-2xl font-black">Why Choose Us?</h2>
+          <p class="mt-1 text-sm">Your Growth. Our Commitment.</p>
+          <div class="mx-auto mt-2 h-1 w-16 bg-[#ffb900] md:mx-0"></div>
+        </div>
+
+        <!-- Benefits -->
         <div
-          v-for="(benefit, index) in benefits"
+          v-for="benefit in benefits"
           :key="benefit.title"
-          class="flex min-h-24 flex-col items-center justify-center px-2 py-3 text-center md:px-4"
-          :class="index > 0 ? 'md:border-l md:border-[#e5ad24]' : ''"
+          class="border-l-2 border-[#ffb900] py-2 text-center"
         >
           <svg
             viewBox="0 0 24 24"
-            class="h-8 w-8 shrink-0 text-[#d99c00] sm:h-9 sm:w-9"
+            class="mx-auto h-9 w-9 text-[#ffb900]"
             fill="none"
             stroke="currentColor"
             stroke-width="1.7"
@@ -321,17 +321,19 @@ const photo = (id, width = 900) =>
             />
           </svg>
 
-          <p class="mt-2 text-xs font-extrabold leading-4 text-[#092c59] sm:text-sm">
+          <p class="mt-2 text-xs font-extrabold">
             {{ benefit.title }}
           </p>
-          <p class="text-[11px] font-semibold leading-4 text-slate-600 sm:text-xs">
+
+          <p class="text-xs font-bold">
             {{ benefit.sub }}
           </p>
         </div>
+
       </div>
     </section>
 
-    <!-- NEWS -->
+    <!-- LATEST NEWS & EVENTS -->
     <section id="news" class="mx-auto max-w-[1450px] px-4 py-7 sm:px-5 md:px-8">
       <div class="mb-5 flex items-center justify-center gap-3 sm:gap-4">
         <div class="h-px flex-1 bg-[#ffb900]"></div>
