@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-import SiteHeader from '../components/SiteHeader.vue'
-import SiteFooter from '../components/SiteFooter.vue'
+import SiteHeader from '../components/siteheader.vue'
+import SiteFooter from '../components/sitefooter.vue'
 
 
 const form = ref({
@@ -24,7 +24,7 @@ function submitForm() {
         <SiteHeader />
 
         <!-- Hero -->
-        <section class="bg-[#092c59] px-5 py-24 text-white">
+        <section class="bg-[#092c59] px-5 py-16 text-white sm:py-20 lg:py-24">
             <div class="mx-auto max-w-7xl">
                 <p class="mb-5 font-bold uppercase tracking-[4px] text-[#ffb900]">
                     Get In Touch
@@ -45,7 +45,7 @@ function submitForm() {
         </section>
 
         <!-- Contact Section -->
-        <section class="px-5 py-20 md:py-28">
+        <section class="px-4 py-12 sm:px-5 sm:py-16 lg:py-24">
             <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-5">
                 <!-- Contact Details -->
                 <div class="lg:col-span-2">
@@ -109,7 +109,7 @@ function submitForm() {
                 </div>
 
                 <!-- Contact Form -->
-                <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-lg md:p-10 lg:col-span-3">
+                <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-7 md:p-10 lg:col-span-3">
                     <h2 class="text-2xl font-extrabold text-[#092c59] md:text-3xl">
                         Send Us a Message
                     </h2>

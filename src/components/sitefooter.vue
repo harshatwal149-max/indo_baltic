@@ -20,7 +20,7 @@ const navLinks = [
                 </div>
             </RouterLink>
 
-            <nav class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[12px] text-slate-200">
+            <nav class="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-slate-200 sm:gap-x-6">
                 <RouterLink
                     v-for="link in navLinks"
                     :key="link.to"
@@ -32,7 +32,7 @@ const navLinks = [
             </nav>
         </div>
 
-        <div class="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-4 pt-6 text-[11px] text-slate-300">
+        <div class="mx-auto flex max-w-[1400px] flex-col items-start gap-3 pt-6 text-xs text-slate-300 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <span>Mazā Krasta iela 37A, Riga, Latvia</span>
             <a href="mailto:info@indobaltictrade.lv">
                 info@indobaltictrade.lv

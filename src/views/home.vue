@@ -1,7 +1,6 @@
-
 <script setup>
-import SiteHeader from '../components/SiteHeader.vue'
-import SiteFooter from '../components/SiteFooter.vue'
+import SiteHeader from '../components/siteheader.vue'
+import SiteFooter from '../components/sitefooter.vue'
 
 const iconPaths = {
   ship: 'M3 17l2-5h14l2 5-9 4-9-4z M5 12V5h8v7 M13 8h4l2 4 M8 17v.01 M12 18v.01 M16 17v.01',
@@ -101,17 +100,19 @@ const photo = (id, width = 900) =>
     <SiteHeader />
 
     <!-- HERO -->
-    <section class="relative flex min-h-[440px] items-center overflow-hidden bg-[#092c59] md:min-h-[480px]">
-      <img :src="photo('photo-1514890547357-a9ee288728e0', 2000)"
+    <section class="relative flex min-h-[34rem] items-center overflow-hidden bg-[#092c59] sm:min-h-[32rem] lg:min-h-[30rem]">
+      <img
+        :src="photo('photo-1514890547357-a9ee288728e0', 2000)"
         alt="Riga Latvia historic waterfront"
-        class="absolute inset-0 h-full w-full object-cover object-center"/>
+        class="absolute inset-0 h-full w-full object-cover object-center"
+      />
 
       <div class="absolute inset-0 bg-gradient-to-r from-[#06264b] via-[#06264b]/90 to-[#06264b]/5"></div>
 
-      <div class="relative mx-auto w-full max-w-[1450px] px-6 py-20 md:px-12">
+      <div class="relative mx-auto w-full max-w-[1450px] px-5 py-16 sm:px-6 sm:py-20 md:px-12">
         <div class="max-w-[620px]">
           <h1 class="text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl">
-            Connecting<br/>
+            Connecting<br />
             Europe & Asia.
             <span class="block text-[#ffba08]">Creating Opportunities.</span>
           </h1>
@@ -121,13 +122,24 @@ const photo = (id, width = 900) =>
             coordinated from Latvia.
           </p>
 
-          <div class="mt-7 flex flex-wrap gap-4">
-            <RouterLink to="/services" class="rounded-2xl bg-[#ffb900] px-6 py-3 text-xs font-extrabold text-[#092c59] shadow-lg hover:bg-white">
+          <div class="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">
+            <RouterLink
+              to="/services"
+              class="rounded-2xl bg-[#ffb900] px-6 py-3 text-center text-xs font-extrabold text-[#092c59] shadow-lg hover:bg-white"
+            >
               Explore Our Services
-              <svg viewBox="0 0 24 24" class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path :d="iconPaths.arrow"/></svg>
+              <svg viewBox="0 0 24 24" class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                <path :d="iconPaths.arrow" />
+              </svg>
             </RouterLink>
-            <a href="#about" class="rounded-2xl border-2 border-[#ffb900] px-6 py-3 text-xs font-bold text-white hover:bg-[#ffb900] hover:text-[#092c59]">
-              <svg viewBox="0 0 24 24" class="mr-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path :d="iconPaths.play"/></svg>
+
+            <a
+              href="#about"
+              class="rounded-2xl border-2 border-[#ffb900] px-6 py-3 text-center text-xs font-bold text-white hover:bg-[#ffb900] hover:text-[#092c59]"
+            >
+              <svg viewBox="0 0 24 24" class="mr-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                <path :d="iconPaths.play" />
+              </svg>
               Watch Our Story
             </a>
           </div>
@@ -138,32 +150,51 @@ const photo = (id, width = 900) =>
     </section>
 
     <!-- SERVICES -->
-    <section id="services" class="mx-auto max-w-[1450px] px-5 pb-8 pt-5 md:px-8">
+    <section id="services" class="mx-auto max-w-[1450px] px-4 pb-8 pt-5 sm:px-5 md:px-8">
       <div class="mb-5 flex items-center justify-center gap-5 text-center">
         <div class="hidden h-px flex-1 bg-[#ffb900] sm:block"></div>
         <div>
           <h2 class="text-3xl font-black tracking-tight md:text-4xl">Our Services</h2>
-          <p class="mt-1 text-sm font-semibold">Comprehensive solutions under one roof</p>
+          <p class="mt-1 text-sm font-semibold sm:text-base">Comprehensive solutions under one roof</p>
         </div>
         <div class="hidden h-px flex-1 bg-[#ffb900] sm:block"></div>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-        <article v-for="service in services" :key="service.title"
-          class="group overflow-hidden rounded-xl border border-slate-200 bg-white text-center shadow-md transition hover:-translate-y-1 hover:shadow-xl">
-          <div class="h-28 overflow-hidden sm:h-32">
-            <img :src="photo(service.image, 500)" :alt="service.title"
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-110"/>
+      <div class="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+        <article
+          v-for="service in services"
+          :key="service.title"
+          class="group overflow-hidden rounded-xl border border-slate-200 bg-white text-center shadow-md transition hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div class="h-32 overflow-hidden sm:h-32">
+            <img
+              :src="photo(service.image, 500)"
+              :alt="service.title"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+            />
           </div>
+
           <div class="relative px-3 pb-4 pt-8">
             <div class="absolute -top-5 left-1/2 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-4 border-white bg-[#092c59] text-white">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path :d="iconPaths[service.icon]" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path :d="iconPaths[service.icon]" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </div>
+
             <h3 class="text-sm font-black md:text-base">{{ service.title }}</h3>
-            <p class="mt-2 min-h-[42px] text-[11px] leading-4 text-slate-600">{{ service.description }}</p>
-            <RouterLink to="/services" class="mt-2 inline-block text-[11px] font-extrabold text-blue-700 hover:text-[#e6a400]">
+
+            <p class="mt-2 min-h-0 text-xs leading-5 text-slate-600 sm:min-h-[2.625rem] sm:text-sm">
+              {{ service.description }}
+            </p>
+
+            <RouterLink
+              to="/services"
+              class="mt-3 inline-block text-xs font-extrabold text-blue-700 hover:text-[#e6a400] sm:text-sm"
+            >
               Learn More
-              <svg viewBox="0 0 24 24" class="ml-1 inline h-3 w-3" fill="none" stroke="currentColor" stroke-width="2"><path :d="iconPaths.arrow"/></svg>
+              <svg viewBox="0 0 24 24" class="ml-1 inline h-3 w-3" fill="none" stroke="currentColor" stroke-width="2">
+                <path :d="iconPaths.arrow" />
+              </svg>
             </RouterLink>
           </div>
         </article>
@@ -176,36 +207,50 @@ const photo = (id, width = 900) =>
         <img
           src="https://images.pexels.com/photos/33830451/pexels-photo-33830451.jpeg?auto=compress&cs=tinysrgb&w=1000"
           alt="Riga Latvia historic city architecture"
-          class="absolute inset-0 h-full w-full object-cover"/>
+          class="absolute inset-0 h-full w-full object-cover"
+        />
         <div class="absolute inset-y-0 right-0 w-8 skew-x-[-12deg] bg-[#ffb900]"></div>
       </div>
 
-      <div class="grid items-center gap-7 px-6 py-9 md:grid-cols-[1fr_210px] md:px-9">
+      <div class="grid items-center gap-7 px-5 py-9 sm:px-6 md:grid-cols-[1fr_210px] md:px-9">
         <div>
           <p class="flex items-center gap-2 text-sm font-extrabold">
             <span class="h-3 w-3 rounded-full bg-[#ffb900]"></span>
             About Indo-Baltic Trade, SIA
           </p>
+
           <h2 class="mt-3 text-3xl font-black leading-tight md:text-4xl">
-            Your Trusted Partner<br/>in Europe
+            Your Trusted Partner<br />in Europe
           </h2>
+
           <p class="mt-4 text-sm leading-6 text-slate-700">
             We are a Latvia-based company, providing reliable and professional services
             in international trade, hospitality, e-commerce, immigration and employment.
             Our goal is to bridge opportunities between Europe and Asia with integrity,
             expertise and customer focus.
           </p>
-          <RouterLink to="/contact" class="mt-5 inline-block rounded-xl bg-[#ffb900] px-5 py-3 text-xs font-extrabold shadow hover:bg-[#092c59] hover:text-white">
+
+          <RouterLink
+            to="/contact"
+            class="mt-5 inline-block rounded-xl bg-[#ffb900] px-5 py-3 text-xs font-extrabold shadow hover:bg-[#092c59] hover:text-white"
+          >
             Know More About Us
-            <svg viewBox="0 0 24 24" class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path :d="iconPaths.arrow"/></svg>
+            <svg viewBox="0 0 24 24" class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+              <path :d="iconPaths.arrow" />
+            </svg>
           </RouterLink>
         </div>
 
         <div class="space-y-4 border-l border-slate-200 pl-5">
-          <div v-for="item in aboutPoints" :key="item.text"
-            class="flex items-center gap-3 text-xs font-semibold leading-5">
+          <div
+            v-for="item in aboutPoints"
+            :key="item.text"
+            class="flex items-center gap-3 text-xs font-semibold leading-5"
+          >
             <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 shadow-sm">
-              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><path :d="iconPaths[item.icon]" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path :d="iconPaths[item.icon]" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
             </span>
             {{ item.text }}
           </div>
@@ -214,66 +259,127 @@ const photo = (id, width = 900) =>
     </section>
 
     <!-- WHY CHOOSE US -->
-    <section id="why-choose-us" class="bg-[#092c59] px-5 py-6 text-white">
-      <div class="mx-auto grid max-w-[1450px] items-center gap-5 md:grid-cols-5">
-        <div>
-          <h2 class="text-2xl font-black">Why Choose Us?</h2>
-          <p class="mt-1 text-sm">Your Growth. Our Commitment.</p>
-          <div class="mt-2 h-1 w-16 bg-[#ffb900]"></div>
+    <section id="why-choose-us" class="bg-[#092c59] px-4 py-10 text-white sm:px-5 sm:py-12">
+      <div class="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-7 md:grid-cols-5 md:gap-5">
+
+        <!-- Heading: full width on mobile, first column on desktop -->
+        <div class="md:col-span-1">
+          <h2 class="text-2xl font-black sm:text-3xl lg:text-4xl">
+            Why Choose Us?
+          </h2>
+
+          <p class="mt-2 text-sm font-medium sm:text-base">
+            Your Growth. Our Commitment.
+          </p>
+
+          <div class="mt-3 h-1 w-20 bg-[#ffb900]"></div>
         </div>
 
-        <div v-for="benefit in benefits" :key="benefit.title"
-          class="border-l-2 border-[#ffb900] py-2 text-center">
-          <svg viewBox="0 0 24 24" class="mx-auto h-9 w-9 text-[#ffb900]" fill="none" stroke="currentColor" stroke-width="1.7">
-            <path :d="iconPaths[benefit.icon]" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <p class="mt-2 text-xs font-extrabold">{{ benefit.title }}</p>
-          <p class="text-xs font-bold">{{ benefit.sub }}</p>
+        <!-- Benefits: 2 columns on mobile, 4 on tablet and desktop -->
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:col-span-4 md:gap-5">
+          <div
+            v-for="benefit in benefits"
+            :key="benefit.title"
+            class="flex min-h-32 flex-col items-center justify-center border-l-2 border-[#ffb900] px-2 py-5 text-center sm:min-h-36 sm:px-3"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="h-10 w-10 shrink-0 text-[#ffb900] sm:h-12 sm:w-12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+            >
+              <path
+                :d="iconPaths[benefit.icon]"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <p class="mt-3 text-sm font-extrabold leading-5 sm:text-base">
+              {{ benefit.title }}
+            </p>
+
+            <p class="text-xs font-bold leading-5 sm:text-sm">
+              {{ benefit.sub }}
+            </p>
+          </div>
         </div>
+
       </div>
     </section>
 
     <!-- PROMOTIONAL BANNER -->
     <section class="relative overflow-hidden bg-[#edf3fa]">
       <div class="grid min-h-[210px] lg:grid-cols-[35%_65%]">
-        <img :src="photo('photo-1578575437130-527eed3abbec', 900)"
-          alt="International cargo shipping" class="h-full min-h-[210px] w-full object-cover"/>
+        <img
+          :src="photo('photo-1578575437130-527eed3abbec', 900)"
+          alt="International cargo shipping"
+          class="h-full min-h-[210px] w-full object-cover"
+        />
 
-        <div class="flex flex-wrap items-center justify-between gap-5 px-6 py-9 md:px-10">
+        <div class="flex flex-wrap items-center justify-between gap-5 px-5 py-9 sm:px-6 md:px-10">
           <div class="max-w-xl">
             <h2 class="text-2xl font-black">Grow Your Business Across Borders</h2>
+
             <p class="mt-2 text-sm leading-6 text-slate-700">
               From international trade to digital solutions, we help you explore new
               markets and unlock opportunities in Europe and beyond.
             </p>
-            <RouterLink to="/contact" class="mt-4 inline-block rounded-xl bg-[#ffb900] px-6 py-3 text-xs font-extrabold hover:bg-[#092c59] hover:text-white">
+
+            <RouterLink
+              to="/contact"
+              class="mt-4 inline-block rounded-xl bg-[#ffb900] px-6 py-3 text-xs font-extrabold hover:bg-[#092c59] hover:text-white"
+            >
               Contact Our Team
-              <svg viewBox="0 0 24 24" class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path :d="iconPaths.arrow"/></svg>
+              <svg viewBox="0 0 24 24" class="ml-1 inline h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
+                <path :d="iconPaths.arrow" />
+              </svg>
             </RouterLink>
           </div>
-          <svg viewBox="0 0 24 24" class="hidden h-20 w-20 text-[#a8c4e2] xl:block" fill="none" stroke="currentColor" stroke-width="1.2"><path :d="iconPaths.globe"/></svg>
+
+          <svg viewBox="0 0 24 24" class="hidden h-20 w-20 text-[#a8c4e2] xl:block" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path :d="iconPaths.globe" />
+          </svg>
         </div>
       </div>
     </section>
 
     <!-- NEWS -->
-    <section id="news" class="mx-auto max-w-[1450px] px-5 py-7 md:px-8">
-      <div class="mb-5 flex items-center justify-center gap-4">
+    <section id="news" class="mx-auto max-w-[1450px] px-4 py-7 sm:px-5 md:px-8">
+      <div class="mb-5 flex items-center justify-center gap-3 sm:gap-4">
         <div class="h-px flex-1 bg-[#ffb900]"></div>
-        <h2 class="text-xl font-black md:text-2xl">Latest News & Events</h2>
+        <h2 class="text-center text-xl font-black md:text-2xl">Latest News & Events</h2>
         <div class="h-px flex-1 bg-[#ffb900]"></div>
       </div>
 
       <div class="grid gap-4 md:grid-cols-3">
-        <article v-for="item in news" :key="item.title"
-          class="flex overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:shadow-lg">
-          <img :src="photo(item.image, 400)" :alt="item.title" class="h-28 w-2/5 object-cover"/>
-          <div class="p-3">
+        <article
+          v-for="item in news"
+          :key="item.title"
+          class="flex overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:shadow-lg"
+        >
+          <img
+            :src="photo(item.image, 400)"
+            :alt="item.title"
+            class="h-28 w-2/5 shrink-0 object-cover"
+          />
+
+          <div class="min-w-0 p-3">
             <h3 class="text-sm font-black">{{ item.title }}</h3>
-            <p class="mt-2 text-[11px] leading-4 text-slate-600">{{ item.description }}</p>
-            <RouterLink to="/contact" class="mt-2 inline-flex items-center text-[11px] font-extrabold text-blue-700">
+
+            <p class="mt-2 text-xs leading-5 text-slate-600">
+              {{ item.description }}
+            </p>
+
+            <RouterLink
+              to="/contact"
+              class="mt-2 inline-flex items-center text-xs font-extrabold text-blue-700"
+            >
               Read More
-              <svg viewBox="0 0 24 24" class="ml-1 h-3 w-3" fill="none" stroke="currentColor" stroke-width="2"><path :d="iconPaths.arrow"/></svg>
+              <svg viewBox="0 0 24 24" class="ml-1 h-3 w-3" fill="none" stroke="currentColor" stroke-width="2">
+                <path :d="iconPaths.arrow" />
+              </svg>
             </RouterLink>
           </div>
         </article>

@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import SiteHeader from '../components/SiteHeader.vue'
-import SiteFooter from '../components/SiteFooter.vue'
+import SiteHeader from '../components/siteheader.vue'
+import SiteFooter from '../components/sitefooter.vue'
 
 const services = ref([])
 const loading = ref(true)
@@ -57,7 +57,7 @@ onMounted(loadServices)
         <SiteHeader />
 
         <!-- Page Hero -->
-        <section class="relative overflow-hidden bg-[#092c59] px-5 py-24 text-white">
+        <section class="relative overflow-hidden bg-[#092c59] px-5 py-16 text-white sm:py-20 lg:py-24">
             <div class="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#ffb900]/10 blur-3xl"></div>
 
             <div class="relative mx-auto max-w-7xl">
@@ -84,7 +84,7 @@ onMounted(loadServices)
         </section>
 
         <!-- Services -->
-        <section class="px-5 py-20 md:py-28">
+        <section class="px-4 py-12 sm:px-5 sm:py-16 lg:py-24">
             <div class="mx-auto max-w-7xl">
                 <div class="mx-auto mb-14 max-w-2xl text-center">
                     <p class="mb-3 font-bold uppercase tracking-[3px] text-[#d99c00]">
@@ -146,7 +146,7 @@ onMounted(loadServices)
                             </span>
                         </div>
 
-                        <div class="p-8">
+                        <div class="p-5 sm:p-7 lg:p-8">
                             <h3 class="mb-4 text-2xl font-bold text-[#092c59]">
                                 {{ service.title }}
                             </h3>
