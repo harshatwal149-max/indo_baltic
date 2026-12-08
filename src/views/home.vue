@@ -195,54 +195,6 @@ const photo = (id, width = 900) =>
       </div>
     </section>
 
-    <!-- WHY CHOOSE US -->
-    <section id="why-choose-us" class="bg-[#092c59] px-4 py-10 text-white sm:px-5 sm:py-12">
-      <div class="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-7 md:grid-cols-5 md:gap-5">
-
-        <div class="md:col-span-1">
-          <h2 class="text-2xl font-black sm:text-3xl lg:text-4xl">
-            Why Choose Us?
-          </h2>
-
-          <p class="mt-2 text-sm font-medium sm:text-base">
-            Your Growth. Our Commitment.
-          </p>
-
-          <div class="mt-3 h-1 w-20 bg-[#ffb900]"></div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4 sm:grid-cols-4 md:col-span-4 md:gap-5">
-          <div
-            v-for="benefit in benefits"
-            :key="benefit.title"
-            class="flex min-h-32 flex-col items-center justify-center border-l-2 border-[#ffb900] px-2 py-5 text-center sm:min-h-36 sm:px-3"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              class="h-10 w-10 shrink-0 text-[#ffb900] sm:h-12 sm:w-12"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-            >
-              <path
-                :d="iconPaths[benefit.icon]"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-
-            <p class="mt-3 text-sm font-extrabold leading-5 sm:text-base">
-              {{ benefit.title }}
-            </p>
-
-            <p class="text-xs font-bold leading-5 sm:text-sm">
-              {{ benefit.sub }}
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
 
     <!-- PROMOTIONAL BANNER -->
     <section class="overflow-hidden bg-[#edf3fa]">
@@ -345,6 +297,39 @@ const photo = (id, width = 900) =>
 
 </section>
 
+
+    <!-- WHY CHOOSE US: COMPACT BENEFITS STRIP -->
+    <section id="why-choose-us" class="border-y border-slate-200 bg-[#f3f6fa] px-4 py-6 sm:px-5 sm:py-7">
+      <div class="mx-auto grid max-w-[1450px] grid-cols-2 md:grid-cols-4">
+        <div
+          v-for="(benefit, index) in benefits"
+          :key="benefit.title"
+          class="flex min-h-24 flex-col items-center justify-center px-2 py-3 text-center md:px-4"
+          :class="index > 0 ? 'md:border-l md:border-[#e5ad24]' : ''"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="h-8 w-8 shrink-0 text-[#d99c00] sm:h-9 sm:w-9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <path
+              :d="iconPaths[benefit.icon]"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <p class="mt-2 text-xs font-extrabold leading-4 text-[#092c59] sm:text-sm">
+            {{ benefit.title }}
+          </p>
+          <p class="text-[11px] font-semibold leading-4 text-slate-600 sm:text-xs">
+            {{ benefit.sub }}
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- NEWS -->
     <section id="news" class="mx-auto max-w-[1450px] px-4 py-7 sm:px-5 md:px-8">
