@@ -1,4 +1,3 @@
-
 <script setup>
 import { ref } from 'vue'
 
@@ -12,42 +11,39 @@ const navLinks = [
 </script>
 
 <template>
-    <div class="relative z-50 w-full">
+    <!-- FIXED HEADER -->
+    <div class="fixed inset-x-0 top-0 z-[1000] w-full">
 
         <!-- TOP CONTACT BAR -->
-        <div class="w-full bg-[#092c59] text-white">
+        <div class="h-8 w-full bg-[#092c59] text-white">
             <div
-                class="mx-auto grid w-[92%] max-w-[1450px] grid-cols-2 items-center gap-2 py-2 text-[9px] font-semibold min-[400px]:text-[10px] md:grid-cols-3 md:gap-4 md:text-xs lg:text-sm"
+                class="mx-auto grid h-full w-[92%] max-w-[1450px] grid-cols-2 items-center gap-2 text-[9px] font-semibold min-[400px]:text-[10px] md:grid-cols-3 md:text-xs lg:text-sm"
             >
-                <!-- EMAIL -->
                 <a
                     href="mailto:info@indobaltictrade.lv"
-                    class="min-w-0 truncate text-left transition hover:text-[#ffb900]"
+                    class="min-w-0 truncate text-left hover:text-[#ffb900]"
                 >
                     info@indobaltictrade.lv
                 </a>
 
-                <!-- PHONE -->
                 <a
                     href="tel:+37128830685"
-                    class="whitespace-nowrap text-right transition hover:text-[#ffb900] md:text-center"
+                    class="whitespace-nowrap text-right hover:text-[#ffb900] md:text-center"
                 >
                     +371 28 830 685
                 </a>
 
-                <!-- LOCATION: TABLET AND ABOVE -->
                 <span class="hidden whitespace-nowrap text-right md:block">
                     Mazā Krasta iela 37A, Riga, Latvia
                 </span>
             </div>
         </div>
 
-        <!-- MAIN HEADER -->
+        <!-- MAIN NAVIGATION -->
         <header class="w-full border-b border-slate-100 bg-white shadow-sm">
             <div
-                class="mx-auto flex min-h-[68px] w-[92%] max-w-[1450px] items-center justify-between gap-3 py-3 sm:min-h-[76px] sm:gap-5"
+                class="mx-auto flex h-16 w-[92%] max-w-[1450px] items-center justify-between gap-3 md:h-20"
             >
-
                 <!-- LOGO -->
                 <RouterLink
                     to="/"
@@ -59,30 +55,16 @@ const navLinks = [
                         class="h-9 w-12 shrink-0 sm:h-11 sm:w-16 lg:h-12 lg:w-[70px]"
                         fill="none"
                     >
-                        <path
-                            d="M5 43 Q35 -5 95 5 Q45 10 5 43Z"
-                            fill="#092c59"
-                        />
-                        <path
-                            d="M5 49 Q43 8 95 14 Q45 22 5 49Z"
-                            fill="#f8b914"
-                        />
-                        <path
-                            d="M7 56 Q48 23 86 25 Q44 34 7 56Z"
-                            fill="#f8b914"
-                        />
+                        <path d="M5 43 Q35 -5 95 5 Q45 10 5 43Z" fill="#092c59"/>
+                        <path d="M5 49 Q43 8 95 14 Q45 22 5 49Z" fill="#f8b914"/>
+                        <path d="M7 56 Q48 23 86 25 Q44 34 7 56Z" fill="#f8b914"/>
                     </svg>
 
                     <div class="min-w-0">
-                        <div
-                            class="whitespace-nowrap text-[11px] font-black leading-tight tracking-tight text-[#092c59] min-[380px]:text-xs sm:text-base md:text-lg lg:text-xl"
-                        >
+                        <div class="whitespace-nowrap text-[11px] font-black leading-tight tracking-tight text-[#092c59] min-[380px]:text-xs sm:text-base md:text-lg lg:text-xl">
                             INDO-BALTIC TRADE
                         </div>
-
-                        <div
-                            class="mt-1 text-[8px] font-bold tracking-[0.3rem] text-[#092c59] sm:text-[10px]"
-                        >
+                        <div class="mt-1 text-[8px] font-bold tracking-[0.3rem] text-[#092c59] sm:text-[10px]">
                             S I A
                         </div>
                     </div>
@@ -144,14 +126,12 @@ const navLinks = [
                 </button>
             </div>
 
-            <!-- MOBILE / TABLET DROPDOWN -->
+            <!-- MOBILE / TABLET MENU -->
             <div
                 v-if="menuOpen"
-                class="border-t border-slate-100 bg-white px-4 py-5 shadow-lg lg:hidden"
+                class="max-h-[70vh] overflow-y-auto border-t border-slate-100 bg-white px-4 py-5 shadow-lg lg:hidden"
             >
-                <nav
-                    class="mx-auto flex w-[92%] max-w-[1450px] flex-col gap-4"
-                >
+                <nav class="mx-auto flex w-[92%] max-w-[1450px] flex-col gap-4">
                     <RouterLink
                         v-for="link in navLinks"
                         :key="link.to"
@@ -167,7 +147,7 @@ const navLinks = [
                     <RouterLink
                         to="/contact"
                         @click="menuOpen = false"
-                        class="mt-2 rounded-xl bg-[#ffb900] px-5 py-3 text-center text-sm font-extrabold text-[#092c59] transition hover:bg-[#092c59] hover:text-white"
+                        class="mt-2 rounded-xl bg-[#ffb900] px-5 py-3 text-center text-sm font-extrabold text-[#092c59]"
                     >
                         Get in Touch →
                     </RouterLink>
@@ -175,4 +155,7 @@ const navLinks = [
             </div>
         </header>
     </div>
+
+    <!-- SPACE RESERVED FOR FIXED HEADER -->
+    <div class="h-24 w-full md:h-28"></div>
 </template>
