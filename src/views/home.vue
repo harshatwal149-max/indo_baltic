@@ -1,4 +1,3 @@
-
 <script setup>
 const iconPaths = {
   ship: 'M3 17l2-5h14l2 5-9 4-9-4z M5 12V5h8v7 M13 8h4l2 4 M8 17v.01 M12 18v.01 M16 17v.01',
@@ -99,26 +98,29 @@ const photo = (id, width = 900) =>
         alt="Historic Riga waterfront in Latvia"
         class="absolute inset-0 -z-20 h-full w-full scale-[1.01] object-cover object-center blur-[0.6px]"
       />
+
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#fffaf3]/88 via-[#fffaf3]/62 to-[#fffaf3]/08"></div>
 
-      <div class="mx-auto flex w-full max-w-[1450px] items-center px-5 py-20 sm:px-8 lg:px-12">
-        <div class="max-w-[680px] lg:ml-10 xl:ml-14">
-          <p class="mb-5 -translate-x-1 text-xs font-extrabold uppercase tracking-[0.22em] text-[#94152a] sm:-translate-x-2 sm:text-sm">
+      <!-- HERO CONTAINER ALIGNED WITH HEADER -->
+      <div class="mx-auto flex w-[94%] max-w-[1450px] items-center py-20">
+        <div class="max-w-[680px]">
+
+          <p class="mb-5 text-xs font-extrabold uppercase tracking-[0.22em] text-[#94152a] sm:text-sm">
             Your trusted partner in Europe
           </p>
 
-          <h1 class="-translate-x-1 text-4xl font-black leading-[1.08] tracking-tight text-[#10294f] sm:-translate-x-2 sm:text-5xl md:text-6xl lg:text-[68px]">
+          <h1 class="text-4xl font-black leading-[1.08] tracking-tight text-[#10294f] sm:text-5xl md:text-6xl lg:text-[68px]">
             Connecting<br />
             Europe &amp; Asia.
             <span class="mt-1 block text-[#94152a]">Creating Opportunities.</span>
           </h1>
 
-          <p class="mt-6 ml-2 max-w-[570px] text-base font-medium leading-7 text-[#26364c] sm:ml-4 sm:text-lg sm:leading-8">
+          <p class="mt-6 max-w-[570px] text-base font-medium leading-7 text-[#26364c] sm:text-lg sm:leading-8">
             Trade, accommodation, digital commerce and practical cross-border services —
             coordinated from Latvia.
           </p>
 
-          <div class="mt-9 ml-3 flex flex-wrap items-center gap-4 sm:ml-6">
+          <div class="mt-9 flex flex-wrap items-center gap-4">
             <RouterLink
               to="/services"
               class="inline-flex items-center gap-3 rounded-full bg-[#94152a] px-7 py-3.5 text-sm font-bold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-[#720d1c] hover:shadow-lg"
@@ -240,7 +242,7 @@ const photo = (id, width = 900) =>
     </section>
 
     <!-- WHY CHOOSE US -->
-    <section id="why-choose-us" class="bg-gradient-to-r from-[#7d1021] via-[#a51c2e] to-[#155c35] px-5 py-8 text-white sm:py-9">
+    <section class="bg-gradient-to-r from-[#7d1021] via-[#a51c2e] to-[#155c35] px-5 py-8 text-white sm:py-9">
       <div class="mx-auto grid max-w-[1450px] grid-cols-2 items-center gap-y-7 md:grid-cols-5 md:gap-0">
         <div class="col-span-2 text-center md:col-span-1 md:pr-6 md:text-left">
           <h2 class="text-2xl font-black sm:text-3xl">Why Choose Us?</h2>
