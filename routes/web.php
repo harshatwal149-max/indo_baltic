@@ -21,13 +21,38 @@ Route::get('/website-settings-data', function () {
     $settings = WebsiteSetting::first();
 
     return response()->json([
+        // Logo
         'logo' => $settings && $settings->logo
             ? Storage::disk('public')->url($settings->logo)
             : null,
 
+        // Favicon
         'favicon' => $settings && $settings->favicon
             ? Storage::disk('public')->url($settings->favicon)
             : null,
+
+        // Footer Description
+        'footer_description' => $settings?->footer_description,
+
+        // Footer Tagline
+        'footer_tagline' => $settings?->footer_tagline,
+
+        // Useful Links
+        'footer_links' => $settings?->footer_links ?? [],
+
+        // Contact Details
+        'footer_phone' => $settings?->footer_phone,
+        'footer_email' => $settings?->footer_email,
+        'footer_address' => $settings?->footer_address,
+
+        // Google Maps URL
+        'footer_map_url' => $settings?->footer_map_url,
+
+        // Copyright
+        'copyright_text' => $settings?->copyright_text,
+
+        // Social Media Links
+        'footer_social_links' => $settings?->footer_social_links ?? [],
     ]);
 })->name('website-settings.data');
 
@@ -83,6 +108,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::post('/website-settings', [WebsiteSettingController::class, 'update'])
         ->name('website-settings.update');
+
+    // Footer Settings
+    Route::get('/footer-settings', [WebsiteSettingController::class, 'footerIndex'])
+        ->name('footer-settings.index');
+
+    Route::post('/footer-settings', [WebsiteSettingController::class, 'footerUpdate'])
+        ->name('footer-settings.update');
 
     // Admin Logout
     Route::post('/logout', [AuthController::class, 'logout'])

@@ -2,6 +2,100 @@
     $websiteSettings = \App\Models\WebsiteSetting::first();
 @endphp
 
+<style>
+    .website-menu {
+        margin-bottom: 7px;
+    }
+
+    .website-menu summary {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 13px 14px;
+        color: #dce6f2;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        transition: .2s;
+    }
+
+    .website-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .website-menu summary:hover,
+    .website-menu[open] summary {
+        background: #174778;
+        color: #fff;
+    }
+
+    .website-menu .dropdown-arrow {
+        margin-left: auto;
+        font-size: 11px;
+        transition: transform .2s;
+    }
+
+    .website-menu[open] .dropdown-arrow {
+        transform: rotate(180deg);
+    }
+
+    .website-submenu {
+        padding: 5px 0 2px 22px;
+    }
+
+    .website-submenu a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 12px;
+        margin-bottom: 5px;
+        color: #c5d4e7;
+        text-decoration: none;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .website-submenu a:hover,
+    .website-submenu a.active {
+        background: #174778;
+        color: #fff;
+    }
+
+    .website-submenu a.active {
+        border-left: 3px solid #ffb900;
+    }
+
+    .sidebar.collapsed .website-menu summary {
+        justify-content: center;
+        padding: 14px 5px;
+    }
+
+    .sidebar.collapsed .website-menu .nav-text,
+    .sidebar.collapsed .website-menu .dropdown-arrow,
+    .sidebar.collapsed .website-submenu {
+        display: none;
+    }
+
+    @media (max-width: 850px) {
+        .sidebar.collapsed .website-menu summary {
+            justify-content: flex-start;
+            padding: 13px 14px;
+        }
+
+        .sidebar.collapsed .website-menu .nav-text,
+        .sidebar.collapsed .website-menu .dropdown-arrow {
+            display: inline;
+        }
+
+        .sidebar.collapsed .website-submenu {
+            display: block;
+        }
+    }
+</style>
+
 <aside class="sidebar" id="sidebar">
 
     <div class="brand">
@@ -54,12 +148,32 @@
         <span class="nav-text">Enquiries</span>
     </a>
 
-    <a href="{{ route('admin.website-settings.index') }}"
-       class="{{ request()->routeIs('admin.website-settings.*') ? 'active' : '' }}"
-       title="Website Settings">
-        <span class="nav-icon">⚙</span>
-        <span class="nav-text">Website Settings</span>
-    </a>
+    {{-- Website Management Dropdown --}}
+    <details class="website-menu"
+        {{ request()->routeIs('admin.website-settings.*', 'admin.footer-settings.*') ? 'open' : '' }}>
+
+        <summary title="Website Management">
+            <span class="nav-icon">⚙</span>
+            <span class="nav-text">Website Management</span>
+            <span class="dropdown-arrow">▼</span>
+        </summary>
+
+        <div class="website-submenu">
+
+            <a href="{{ route('admin.website-settings.index') }}"
+               class="{{ request()->routeIs('admin.website-settings.*') ? 'active' : '' }}">
+                <span>◇</span>
+                <span class="nav-text">Website Settings</span>
+            </a>
+
+            <a href="{{ route('admin.footer-settings.index') }}"
+               class="{{ request()->routeIs('admin.footer-settings.*') ? 'active' : '' }}">
+                <span>▤</span>
+                <span class="nav-text">Footer Settings</span>
+            </a>
+
+        </div>
+    </details>
 
     <div class="menu-label">ACCOUNT</div>
 
