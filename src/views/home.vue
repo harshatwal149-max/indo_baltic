@@ -102,7 +102,7 @@ const photo = (id, width = 900) =>
       <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#fffaf3]/88 via-[#fffaf3]/62 to-[#fffaf3]/08"></div>
 
       <!-- HERO CONTAINER ALIGNED WITH HEADER -->
-      <div class="mx-auto flex w-[94%] max-w-[1450px] items-center py-20">
+      <div class="mx-auto flex w-[94%] w-[92%] items-center py-20">
         <div class="max-w-[680px]">
 
           <p class="mb-5 text-xs font-extrabold uppercase tracking-[0.22em] text-[#94152a] sm:text-sm">
@@ -133,7 +133,7 @@ const photo = (id, width = 900) =>
 
             <RouterLink
               to="/contact"
-              class="inline-flex items-center rounded-full border border-[#94152a] px-7 py-3.5 text-sm font-bold text-[#94152a] transition duration-300 hover:bg-[#94152a] hover:text-white"
+              class="inline-flex items-center rounded-full border-2 border-[#10294f] bg-[#10294f]/10 px-7 py-3.5 text-sm font-bold text-[#10294f] backdrop-blur-sm transition duration-300 hover:bg-[#10294f] hover:text-white"
             >
               Contact Us
             </RouterLink>
@@ -198,7 +198,7 @@ const photo = (id, width = 900) =>
 
     <!-- ABOUT -->
     <section id="about" class="bg-[#f7f4ef] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-9">
-      <div class="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-7 lg:grid-cols-2 lg:gap-10">
+      <div class="mx-auto grid w-[92%] grid-cols-1 items-center gap-7 lg:grid-cols-2 lg:gap-10">
         <div class="relative min-h-[300px] overflow-hidden rounded-2xl shadow-[0_12px_35px_rgba(16,41,79,0.12)] sm:min-h-[400px] lg:min-h-[480px]">
           <img
             :src="photo('photo-1514890547357-a9ee288728e0', 1200)"
@@ -206,7 +206,6 @@ const photo = (id, width = 900) =>
             class="absolute inset-0 h-full w-full object-cover object-center"
             loading="lazy"
           />
-          <div class="absolute inset-y-0 right-0 w-3 bg-gradient-to-b from-[#e9a126] via-[#94152a] to-[#16804a] sm:w-4"></div>
         </div>
 
         <div class="flex items-center px-6 py-14 sm:px-10 lg:px-12 xl:px-16">
@@ -242,8 +241,8 @@ const photo = (id, width = 900) =>
     </section>
 
     <!-- WHY CHOOSE US -->
-    <section class="bg-gradient-to-r from-[#7d1021] via-[#a51c2e] to-[#155c35] px-5 py-8 text-white sm:py-9">
-      <div class="mx-auto grid max-w-[1450px] grid-cols-2 items-center gap-y-7 md:grid-cols-5 md:gap-0">
+    <section class="bg-gradient-to-r from-[#7d1021] via-[#94152a] to-[#7d1021] px-5 py-8 text-white sm:py-9">
+      <div class="mx-auto grid w-[92%] grid-cols-2 items-center gap-y-7 md:grid-cols-5 md:gap-0">
         <div class="col-span-2 text-center md:col-span-1 md:pr-6 md:text-left">
           <h2 class="text-2xl font-black sm:text-3xl">Why Choose Us?</h2>
           <p class="mt-2 text-sm font-semibold text-white/90">Your Growth. Our Commitment.</p>
@@ -266,7 +265,7 @@ const photo = (id, width = 900) =>
 
     <!-- BUSINESS ACROSS BORDERS -->
     <section class="bg-[#f7f4ef] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
-      <div class="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-7 lg:grid-cols-2 lg:gap-10">
+      <div class="mx-auto grid w-[92%] grid-cols-1 items-center gap-7 lg:grid-cols-2 lg:gap-10">
 
         <!-- CONTENT LEFT -->
         <div class="flex items-center px-2 py-5 sm:px-5 lg:px-8 xl:px-12">
@@ -305,7 +304,6 @@ const photo = (id, width = 900) =>
             class="absolute inset-0 h-full w-full object-cover object-center"
             loading="lazy"
           />
-          <div class="absolute inset-y-0 right-0 w-3 bg-gradient-to-b from-[#e9a126] via-[#94152a] to-[#16804a] sm:w-4"></div>
         </div>
 
       </div>

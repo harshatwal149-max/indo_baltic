@@ -59,7 +59,7 @@ onMounted(loadServices)
             <div class="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border-[50px] border-white/[0.04]"></div>
             <div class="pointer-events-none absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-[#f7a51b]/10 blur-3xl"></div>
 
-            <div class="relative mx-auto max-w-[1450px]">
+            <div class="relative mx-auto w-[92%]">
                 <p class="mb-4 inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.24em] text-[#ffd15c] sm:text-sm">
                     <span class="h-[3px] w-9 rounded-full bg-[#ffd15c]"></span>
                     What We Do
@@ -86,7 +86,7 @@ onMounted(loadServices)
 
         <!-- SERVICES LIST -->
         <section class="px-5 py-14 sm:py-16 lg:px-8 lg:py-20">
-            <div class="mx-auto max-w-[1450px]">
+            <div class="mx-auto w-[92%]">
                 <div class="mb-10 flex flex-col justify-between gap-5 border-b border-[#eadfd8] pb-7 md:mb-12 md:flex-row md:items-end">
                     <div class="max-w-2xl">
                         <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-[#a51630] sm:text-sm">
@@ -210,7 +210,7 @@ onMounted(loadServices)
 
         <!-- CALL TO ACTION -->
         <section class="px-5 pb-16 sm:px-8 lg:pb-20">
-            <div class="relative mx-auto max-w-[1450px] overflow-hidden rounded-3xl bg-gradient-to-r from-[#8f1028] via-[#790d23] to-[#510b1b] px-7 py-12 text-white shadow-[0_18px_45px_rgba(103,12,33,0.16)] sm:px-10 sm:py-14 lg:px-16">
+            <div class="relative mx-auto w-[92%] overflow-hidden rounded-3xl bg-gradient-to-r from-[#8f1028] via-[#790d23] to-[#510b1b] px-7 py-12 text-white shadow-[0_18px_45px_rgba(103,12,33,0.16)] sm:px-10 sm:py-14 lg:px-16">
                 <div class="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-[#f3a51b]/15 to-transparent"></div>
                 <div class="absolute right-10 top-1/2 hidden h-56 w-56 -translate-y-1/2 rounded-full border border-white/10 lg:block"></div>
                 <div class="relative max-w-3xl">

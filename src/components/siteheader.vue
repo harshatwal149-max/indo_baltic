@@ -34,7 +34,7 @@ onMounted(async () => {
 
         <!-- TOP INFORMATION BAR -->
         <div class="bg-gradient-to-r from-[#f28b13] via-[#a51b27] to-[#790d20] text-white">
-            <div class="mx-auto flex min-h-[40px] w-[94%] max-w-[1450px] items-center justify-between gap-3 py-2">
+            <div class="mx-auto flex min-h-[40px] w-[94%] w-[92%] items-center justify-between gap-3 py-2">
 
                 <!-- CONTACT DETAILS -->
                 <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-semibold sm:text-[11px] lg:gap-x-6">
@@ -106,7 +106,7 @@ onMounted(async () => {
 
         <!-- MAIN HEADER -->
         <header class="border-b border-slate-200/80 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
-            <div class="relative mx-auto flex min-h-[86px] w-[94%] max-w-[1450px] items-center justify-between gap-4">
+            <div class="relative mx-auto flex min-h-[86px] w-[94%] w-[92%] items-center justify-between gap-4">
 
                 <!-- LOGO LEFT -->
                 <RouterLink
@@ -185,7 +185,7 @@ onMounted(async () => {
                 v-if="menuOpen"
                 class="border-t border-slate-100 bg-white px-[3%] py-4 shadow-lg lg:hidden"
             >
-                <nav class="mx-auto flex w-full max-w-[1450px] flex-col gap-1">
+                <nav class="mx-auto flex w-full w-[92%] flex-col gap-1">
                     <RouterLink
                         v-for="link in navLinks"
                         :key="link.to"

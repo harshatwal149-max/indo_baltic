@@ -25,7 +25,7 @@ function submitForm() {
             <div class="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border-[50px] border-white/[0.04]"></div>
             <div class="pointer-events-none absolute -bottom-36 -left-20 h-80 w-80 rounded-full bg-[#f3a51b]/10 blur-3xl"></div>
 
-            <div class="relative mx-auto w-[92%] max-w-[1450px]">
+            <div class="relative mx-auto w-[92%] w-[92%]">
                 <p class="mb-4 inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.24em] text-[#ffd15c] sm:text-sm">
                     <span class="h-[3px] w-9 rounded-full bg-[#ffd15c]"></span>
                     Get In Touch
@@ -51,7 +51,7 @@ function submitForm() {
 
         <!-- CONTACT CONTENT -->
         <section class="py-14 sm:py-16 lg:py-20">
-            <div class="mx-auto grid w-[92%] max-w-[1450px] items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:gap-14">
+            <div class="mx-auto grid w-[92%] w-[92%] items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:gap-14">
 
                 <!-- CONTACT DETAILS -->
                 <div class="min-w-0">
@@ -257,7 +257,7 @@ function submitForm() {
 
         <!-- LOCATION MAP -->
         <section class="pb-14 lg:pb-20">
-            <div class="mx-auto w-[92%] max-w-[1450px] overflow-hidden rounded-3xl border border-[#eee5df] bg-white shadow-[0_8px_28px_rgba(24,35,59,0.06)]">
+            <div class="mx-auto w-[92%] w-[92%] overflow-hidden rounded-3xl border border-[#eee5df] bg-white shadow-[0_8px_28px_rgba(24,35,59,0.06)]">
                 <div class="flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                     <div>
                         <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#a51630]">Find Us</p>

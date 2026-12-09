@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 
 const logoUrl = ref('')
+const copyrightText = ref('')
 
 const navLinks = [
     { label: 'Home', to: '/' },
@@ -19,9 +20,11 @@ onMounted(async () => {
         }
 
         const settings = await response.json()
+
         logoUrl.value = settings.logo || ''
+        copyrightText.value = settings.copyright_text || ''
     } catch (error) {
-        console.error('Website logo loading error:', error)
+        console.error('Website settings loading error:', error)
     }
 })
 </script>
@@ -33,7 +36,7 @@ onMounted(async () => {
 
         <!-- MAIN FOOTER -->
         <div
-            class="mx-auto grid w-full max-w-[1450px] grid-cols-1 items-start gap-x-6 gap-y-6 border-b border-white/20 pb-5 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.85fr_1.1fr_1fr] lg:gap-x-3 lg:gap-y-5 xl:gap-x-6"
+            class="mx-auto grid w-full w-[92%] grid-cols-1 items-start gap-x-6 gap-y-6 border-b border-white/20 pb-5 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.85fr_1.1fr_1fr] lg:gap-x-3 lg:gap-y-5 xl:gap-x-6"
         >
             <!-- COLUMN 1: LOGO & ABOUT -->
             <div class="min-w-0">
@@ -160,9 +163,10 @@ onMounted(async () => {
         </div>
 
         <!-- COPYRIGHT -->
-        <div class="mx-auto flex w-full max-w-[1450px] flex-col items-center justify-between gap-2 pt-3 text-center text-xs text-white/70 sm:flex-row sm:text-left">
+        <div class="mx-auto flex w-full w-[92%] flex-col items-center justify-between gap-2 pt-3 text-center text-xs text-white/70 sm:flex-row sm:text-left">
             <p>
-                © {{ new Date().getFullYear() }} Indo-Baltic Trade, SIA. All rights reserved.
+                © {{ new Date().getFullYear() }}
+                {{ copyrightText || 'Indo-Baltic Trade, SIA. All rights reserved.' }}
             </p>
 
             <RouterLink
