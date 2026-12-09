@@ -14,7 +14,7 @@ class ContactController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
             'subject' => ['nullable', 'string', 'max:255'],
-            'message' => ['required', 'string', 'max:5000'],
+            'message' => ['nullable', 'string', 'max:5000'],
         ]);
 
         Enquiry::create([
@@ -22,7 +22,7 @@ class ContactController extends Controller
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'subject' => $validated['subject'] ?? null,
-            'message' => $validated['message'],
+            'message' => $validated['message'] ?? null,
             'status' => 'new',
         ]);
 

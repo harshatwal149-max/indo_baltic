@@ -10,6 +10,8 @@ const form = ref({
 })
 
 const submitted = ref(false)
+const submitting = ref(false)
+const submitError = ref('')
 
 const footerEmail = ref('')
 const footerPhone = ref('')
@@ -89,8 +91,53 @@ onMounted(async () => {
     }
 })
 
-function submitForm() {
-    submitted.value = true
+async function submitForm() {
+    submitted.value = false
+    submitError.value = ''
+    submitting.value = true
+
+    try {
+        const csrfToken = document
+            .querySelector('meta[name="csrf-token"]')
+            ?.getAttribute('content')
+
+        if (!csrfToken) {
+            throw new Error('Security token not found. Please refresh the page and try again.')
+        }
+
+        const response = await fetch('/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+            },
+            body: JSON.stringify(form.value),
+        })
+
+        const data = await response.json().catch(() => ({}))
+
+        if (!response.ok) {
+            const validationErrors = data.errors
+                ? Object.values(data.errors).flat().join(' ')
+                : data.message
+
+            throw new Error(validationErrors || 'Unable to submit your enquiry. Please try again.')
+        }
+
+        submitted.value = true
+        form.value = {
+            name: '',
+            email: '',
+            phone: '',
+            subject: '',
+            message: '',
+        }
+    } catch (error) {
+        submitError.value = error.message || 'Something went wrong. Please try again.'
+    } finally {
+        submitting.value = false
+    }
 }
 </script>
 
@@ -250,7 +297,14 @@ function submitForm() {
                         v-if="submitted"
                         class="mb-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm leading-6 text-green-800"
                     >
-                        Form preview submitted successfully. Backend submission will be connected in the next step.
+                        Your enquiry has been submitted successfully. Our team will contact you soon.
+                    </div>
+
+                    <div
+                        v-if="submitError"
+                        class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700"
+                    >
+                        {{ submitError }}
                     </div>
 
                     <form class="space-y-5" @submit.prevent="submitForm">
@@ -301,14 +355,13 @@ function submitForm() {
 
                             <div>
                                 <label for="contact-subject" class="mb-2 block text-sm font-bold text-[#10294b]">
-                                    Subject <span class="text-[#a51630]">*</span>
+                                    Subject
                                 </label>
                                 <input
                                     id="contact-subject"
                                     v-model="form.subject"
                                     type="text"
-                                    required
-                                    placeholder="Enter subject"
+                                    placeholder="Enter subject (optional)"
                                     class="w-full rounded-xl border border-[#e4e1dd] bg-[#fffdf9] px-4 py-3.5 text-sm text-[#17233b] outline-none transition placeholder:text-slate-400 focus:border-[#a51630] focus:bg-white focus:ring-4 focus:ring-[#a51630]/10"
                                 />
                             </div>
@@ -316,14 +369,13 @@ function submitForm() {
 
                         <div>
                             <label for="contact-message" class="mb-2 block text-sm font-bold text-[#10294b]">
-                                Your Message <span class="text-[#a51630]">*</span>
+                                Your Message
                             </label>
                             <textarea
                                 id="contact-message"
                                 v-model="form.message"
-                                required
                                 rows="6"
-                                placeholder="Write your message here..."
+                                placeholder="Write your message here... (optional)"
                                 class="w-full resize-y rounded-xl border border-[#e4e1dd] bg-[#fffdf9] px-4 py-3.5 text-sm leading-6 text-[#17233b] outline-none transition placeholder:text-slate-400 focus:border-[#a51630] focus:bg-white focus:ring-4 focus:ring-[#a51630]/10"
                             ></textarea>
                         </div>
@@ -334,9 +386,10 @@ function submitForm() {
                             </p>
                             <button
                                 type="submit"
-                                class="inline-flex w-full items-center justify-center rounded-full bg-[#8f1028] px-8 py-3.5 text-sm font-extrabold text-white shadow-md shadow-[#8f1028]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#680d20] sm:w-auto"
+                                :disabled="submitting"
+                                class="inline-flex w-full items-center justify-center rounded-full bg-[#8f1028] px-8 py-3.5 text-sm font-extrabold text-white shadow-md shadow-[#8f1028]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#680d20] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                             >
-                                Send Message <span class="ml-3 text-[#ffd15c]">→</span>
+                                {{ submitting ? 'Sending...' : 'Send Message' }} <span class="ml-3 text-[#ffd15c]">→</span>
                             </button>
                         </div>
                     </form>
