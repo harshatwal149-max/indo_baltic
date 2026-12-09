@@ -194,7 +194,7 @@ onMounted(async () => {
                         :key="logoUrl"
                         :src="logoUrl"
                         alt="Indo-Baltic Trade SIA"
-                        class="h-auto max-h-12 w-auto max-w-[170px] object-contain sm:max-h-14 sm:max-w-[230px] lg:max-h-[62px] lg:max-w-[260px]"
+                        class="h-auto max-h-12 w-auto object-contain sm:max-h-14 lg:max-h-[62px]"
                     />
                 </RouterLink>
 
