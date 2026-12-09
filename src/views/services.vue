@@ -38,6 +38,12 @@ async function loadServices() {
             image: service.image
                 ? `/storage/${String(service.image).replace(/^\/?storage\//, '')}`
                 : null,
+            icon: service.icon ?? null,
+            gallery: Array.isArray(service.gallery_images)
+                ? service.gallery_images.map(image =>
+                    `/storage/${String(image).replace(/^\/?storage\//, '')}`
+                )
+                : [],
         }))
     } catch (error) {
         console.error('Services loading error:', error)

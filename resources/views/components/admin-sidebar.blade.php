@@ -134,13 +134,15 @@
 
     <div class="menu-label">WEBSITE MANAGEMENT</div>
 
+    {{-- Our Services --}}
     <a href="{{ route('admin.services.index') }}"
        class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}"
-       title="Services">
+       title="Our Services">
         <span class="nav-icon">◇</span>
-        <span class="nav-text">Services</span>
+        <span class="nav-text">Our Services</span>
     </a>
 
+    {{-- Enquiries --}}
     <a href="{{ route('admin.enquiries.index') }}"
        class="{{ request()->routeIs('admin.enquiries.*') ? 'active' : '' }}"
        title="Enquiries">
@@ -177,6 +179,7 @@
                 <span>▤</span>
                 <span class="nav-text">Footer Settings</span>
             </a>
+
         </div>
     </details>
 

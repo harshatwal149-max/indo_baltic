@@ -1,4 +1,3 @@
-
 @extends('layouts.admin')
 
 @section('title', 'Edit Service | Indo Baltic Trade')
@@ -57,7 +56,8 @@
     input[type="text"],
     input[type="number"],
     textarea,
-    input[type="file"] {
+    input[type="file"],
+    select {
         width: 100%;
         padding: 12px 13px;
         border: 1px solid #dce3ec;
@@ -70,7 +70,8 @@
     }
 
     input:focus,
-    textarea:focus {
+    textarea:focus,
+    select:focus {
         border-color: #174778;
         box-shadow: 0 0 0 3px rgba(23,71,120,.08);
     }
@@ -111,6 +112,39 @@
         border: 1px solid #ddd;
         display: block;
         margin-top: 8px;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 15px;
+        margin-top: 12px;
+    }
+
+    .gallery-item {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 10px;
+        background: #f8fafc;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 105px;
+        object-fit: cover;
+        border-radius: 6px;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .gallery-item .checkbox-group {
+        align-items: flex-start;
+        margin-top: 5px;
+    }
+
+    .gallery-item .checkbox-group label {
+        font-size: 11px;
+        line-height: 1.4;
     }
 
     .help-text {
@@ -166,6 +200,11 @@
         background: #e6a600;
     }
 
+    .submit-btn:disabled {
+        opacity: .65;
+        cursor: not-allowed;
+    }
+
     .cancel-btn {
         background: #edf1f6;
         color: #34445a;
@@ -213,6 +252,13 @@
 
     <div class="form-card">
 
+        <div
+            id="service-edit-alert"
+            style="display:none; padding:13px 16px; border-radius:7px; margin-bottom:20px; font-size:13px;"
+            role="alert"
+            aria-live="polite">
+        </div>
+
         @if(session('success'))
             <div class="alert" style="background:#dcfce7;color:#166534;">
                 {{ session('success') }}
@@ -225,13 +271,16 @@
             </div>
         @endif
 
-        <form action="{{ route('admin.services.update', $service) }}"
-              method="POST"
-              enctype="multipart/form-data">
+        <form
+            id="service-edit-form"
+            action="{{ route('admin.services.update', $service) }}"
+            method="POST"
+            enctype="multipart/form-data">
 
             @csrf
             @method('PUT')
 
+            {{-- Service Title --}}
             <div class="form-group">
                 <label for="title">Service Title *</label>
 
@@ -248,6 +297,32 @@
                 @enderror
             </div>
 
+            {{-- Service Icon --}}
+            <div class="form-group">
+                <label for="icon">Service Icon</label>
+
+                <select id="icon" name="icon">
+                    <option value="ship" {{ old('icon', $service->icon ?? 'ship') == 'ship' ? 'selected' : '' }}>Ship</option>
+                    <option value="bed" {{ old('icon', $service->icon) == 'bed' ? 'selected' : '' }}>Hotel / Bed</option>
+                    <option value="cart" {{ old('icon', $service->icon) == 'cart' ? 'selected' : '' }}>Shopping Cart</option>
+                    <option value="globe" {{ old('icon', $service->icon) == 'globe' ? 'selected' : '' }}>Globe</option>
+                    <option value="briefcase" {{ old('icon', $service->icon) == 'briefcase' ? 'selected' : '' }}>Business</option>
+                    <option value="shield" {{ old('icon', $service->icon) == 'shield' ? 'selected' : '' }}>Security</option>
+                    <option value="headphones" {{ old('icon', $service->icon) == 'headphones' ? 'selected' : '' }}>Support</option>
+                    <option value="chart" {{ old('icon', $service->icon) == 'chart' ? 'selected' : '' }}>Analytics</option>
+                    <option value="handshake" {{ old('icon', $service->icon) == 'handshake' ? 'selected' : '' }}>Partnership</option>
+                </select>
+
+                <span class="help-text">
+                    Select an icon for this service.
+                </span>
+
+                @error('icon')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+            </div>
+
+            {{-- Short Description --}}
             <div class="form-group">
                 <label for="short_description">Short Description</label>
 
@@ -262,6 +337,7 @@
                 @enderror
             </div>
 
+            {{-- Full Description --}}
             <div class="form-group">
                 <label for="description">Full Description</label>
 
@@ -276,8 +352,9 @@
                 @enderror
             </div>
 
+            {{-- Main Display Image --}}
             <div class="form-group">
-                <label for="image">Service Image</label>
+                <label for="image">Main Display Image</label>
 
                 <input
                     type="file"
@@ -298,7 +375,7 @@
                 @endif
 
                 <small class="help-text">
-                    Leave empty to keep the current image. Maximum size: 2 MB.
+                    Leave empty to keep the current image. JPG, JPEG, PNG, WEBP. Maximum 5 MB.
                 </small>
 
                 @error('image')
@@ -306,6 +383,81 @@
                 @enderror
             </div>
 
+            {{-- Existing Gallery Images --}}
+            @if(!empty($service->gallery_images))
+                <div class="form-group">
+                    <label>Current Gallery Images</label>
+
+                    <span class="help-text">
+                        Select the images you want to remove.
+                    </span>
+
+                    <div class="gallery-grid">
+                        @foreach($service->gallery_images as $galleryImage)
+                            <div class="gallery-item">
+
+                                <img
+                                    src="{{ asset('storage/' . $galleryImage) }}"
+                                    alt="Service Gallery Image"
+                                >
+
+                                <div class="checkbox-group">
+                                    <input
+                                        type="checkbox"
+                                        id="remove_gallery_{{ $loop->index }}"
+                                        name="remove_gallery_images[]"
+                                        value="{{ $galleryImage }}"
+                                    >
+
+                                    <label for="remove_gallery_{{ $loop->index }}">
+                                        Remove this image
+                                    </label>
+                                </div>
+
+                            </div>
+                        @endforeach
+                    </div>
+
+                    @error('remove_gallery_images')
+                        <div class="error">{{ $message }}</div>
+                    @enderror
+
+                    @foreach($errors->get('remove_gallery_images.*') as $messages)
+                        @foreach($messages as $message)
+                            <div class="error">{{ $message }}</div>
+                        @endforeach
+                    @endforeach
+                </div>
+            @endif
+
+            {{-- Add New Gallery Images --}}
+            <div class="form-group">
+                <label for="gallery_images">Add More Gallery Images</label>
+
+                <input
+                    type="file"
+                    id="gallery_images"
+                    name="gallery_images[]"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    multiple
+                >
+
+                <span class="help-text">
+                    You can upload multiple additional images. Maximum 20 images per upload, 5 MB each.
+                </span>
+
+                @error('gallery_images')
+                    <div class="error">{{ $message }}</div>
+                @enderror
+
+                @foreach($errors->get('gallery_images.*') as $messages)
+                    @foreach($messages as $message)
+                        <div class="error">{{ $message }}</div>
+                    @endforeach
+                @endforeach
+            </div>
+
+            {{-- Display Order --}}
             <div class="form-group">
                 <label for="sort_order">Display Order</label>
 
@@ -322,6 +474,7 @@
                 @enderror
             </div>
 
+            {{-- Service Status --}}
             <div class="form-group">
                 <div class="checkbox-group">
                     <input
@@ -340,6 +493,7 @@
                 @enderror
             </div>
 
+            {{-- Form Actions --}}
             <div class="form-actions">
                 <button type="submit" class="submit-btn">
                     Update Service
@@ -354,3 +508,93 @@
     </div>
 
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('service-edit-form');
+    const alertBox = document.getElementById('service-edit-alert');
+
+    if (!form || !alertBox) {
+        return;
+    }
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.textContent;
+
+        alertBox.style.display = 'none';
+        alertBox.textContent = '';
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'Updating...';
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: new FormData(form)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                let errorMessages = [];
+
+                if (data.errors) {
+                    Object.values(data.errors).forEach(function (messages) {
+                        errorMessages.push(...messages);
+                    });
+                } else {
+                    errorMessages.push(
+                        data.message || 'Something went wrong. Please try again.'
+                    );
+                }
+
+                alertBox.style.background = '#fee2e2';
+                alertBox.style.color = '#991b1b';
+                alertBox.textContent = errorMessages.join(' | ');
+                alertBox.style.display = 'block';
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+
+                return;
+            }
+
+            alertBox.style.background = '#dcfce7';
+            alertBox.style.color = '#166534';
+            alertBox.textContent = data.message || 'Service updated successfully!';
+            alertBox.style.display = 'block';
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        } catch (error) {
+            alertBox.style.background = '#fee2e2';
+            alertBox.style.color = '#991b1b';
+            alertBox.textContent = 'Unable to update service. Please try again.';
+            alertBox.style.display = 'block';
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+        }
+    });
+});
+</script>
+@endpush

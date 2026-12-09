@@ -7,7 +7,6 @@ use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 
 class ServiceController extends Controller
 {
@@ -27,9 +26,12 @@ class ServiceController extends Controller
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'icon' => ['nullable', 'string', 'max:100'],
             'short_description' => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'gallery_images' => ['nullable', 'array', 'max:20'],
+            'gallery_images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'is_active' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
@@ -43,7 +45,28 @@ class ServiceController extends Controller
                 ->store('services', 'public');
         }
 
-        Service::create($validated);
+        $galleryPaths = [];
+
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $galleryImage) {
+                $galleryPaths[] = $galleryImage->store('services/gallery', 'public');
+            }
+        }
+
+        unset($validated['gallery_images']);
+
+        $validated['gallery_images'] = $galleryPaths;
+
+        $service = Service::create($validated);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Service created successfully.',
+                'service' => $service,
+                'redirect' => route('admin.services.index'),
+            ], 201);
+        }
 
         return redirect()
             ->route('admin.services.index')
@@ -64,9 +87,14 @@ class ServiceController extends Controller
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'icon' => ['nullable', 'string', 'max:100'],
             'short_description' => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'gallery_images' => ['nullable', 'array', 'max:20'],
+            'gallery_images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'remove_gallery_images' => ['nullable', 'array'],
+            'remove_gallery_images.*' => ['string'],
             'is_active' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
@@ -88,20 +116,73 @@ class ServiceController extends Controller
                 ->store('services', 'public');
         }
 
+        // Existing gallery images
+        $galleryPaths = $service->gallery_images ?? [];
+
+        // Remove selected gallery images
+        $removeImages = $request->input('remove_gallery_images', []);
+
+        foreach ($removeImages as $removeImage) {
+            if (in_array($removeImage, $galleryPaths, true)) {
+                Storage::disk('public')->delete($removeImage);
+
+                $galleryPaths = array_values(
+                    array_filter(
+                        $galleryPaths,
+                        fn ($path) => $path !== $removeImage
+                    )
+                );
+            }
+        }
+
+        // Add newly uploaded gallery images
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $galleryImage) {
+                $galleryPaths[] = $galleryImage->store('services/gallery', 'public');
+            }
+        }
+
+        unset(
+            $validated['gallery_images'],
+            $validated['remove_gallery_images']
+        );
+
+        $validated['gallery_images'] = $galleryPaths;
+
         $service->update($validated);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Service updated successfully.',
+                'service' => $service->fresh(),
+                'redirect' => route('admin.services.index'),
+            ]);
+        }
 
         return redirect()
             ->route('admin.services.index')
             ->with('success', 'Service updated successfully.');
     }
 
-    public function destroy(Service $service)
+    public function destroy(Request $request, Service $service)
     {
         if ($service->image) {
             Storage::disk('public')->delete($service->image);
         }
 
+        foreach ($service->gallery_images ?? [] as $galleryImage) {
+            Storage::disk('public')->delete($galleryImage);
+        }
+
         $service->delete();
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Service deleted successfully.',
+            ]);
+        }
 
         return redirect()
             ->route('admin.services.index')
@@ -116,7 +197,10 @@ class ServiceController extends Controller
 
         while (
             Service::where('slug', $slug)
-                ->when($ignoreId, fn ($query) => $query->where('id', '!=', $ignoreId))
+                ->when(
+                    $ignoreId,
+                    fn ($query) => $query->where('id', '!=', $ignoreId)
+                )
                 ->exists()
         ) {
             $slug = $originalSlug . '-' . $counter++;

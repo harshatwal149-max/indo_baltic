@@ -21,6 +21,8 @@ class ServiceController extends Controller
                 'short_description',
                 'description',
                 'image',
+                'icon',
+                'gallery_images',
             ]);
 
         return response()->json([

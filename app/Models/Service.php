@@ -12,6 +12,8 @@ class Service extends Model
         'short_description',
         'description',
         'image',
+        'icon',
+        'gallery_images',
         'is_active',
         'sort_order',
     ];
@@ -21,6 +23,7 @@ class Service extends Model
         return [
             'is_active' => 'boolean',
             'sort_order' => 'integer',
+            'gallery_images' => 'array',
         ];
     }
 }
