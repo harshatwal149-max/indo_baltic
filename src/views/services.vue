@@ -32,6 +32,7 @@ async function loadServices() {
 
         services.value = items.map((service, index) => ({
             id: service.id ?? index,
+            slug: service.slug,
             number: String(index + 1).padStart(2, '0'),
             title: service.title ?? service.name ?? 'Service',
             description: service.short_description ?? service.description ?? '',
@@ -206,12 +207,21 @@ onMounted(loadServices)
                             </p>
 
                             <RouterLink
-                                to="/contact"
+                                v-if="service.slug"
+                                :to="{ name: 'service.detail', params: { slug: service.slug } }"
                                 class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-extrabold text-[#8f1028] transition-colors hover:text-[#c17a00]"
                             >
                                 Enquire Now
                                 <span class="transition-transform group-hover:translate-x-1">→</span>
                             </RouterLink>
+
+                            <span
+                                v-else
+                                class="mt-6 inline-flex w-fit items-center gap-2 text-sm font-extrabold text-slate-400"
+                                title="Service URL is not available"
+                            >
+                                Enquire Now
+                            </span>
                         </div>
                     </article>
                 </div>
