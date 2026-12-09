@@ -113,11 +113,10 @@ class WebsiteSettingController extends Controller
         return view('admin.contact-settings.index', compact('settings'));
     }
 
-    // Update Contact Settings
+    // Update Contact Information
     public function contactUpdate(Request $request)
     {
         $validated = $request->validate([
-            'footer_email' => ['nullable', 'email', 'max:255'],
             'footer_phone' => ['nullable', 'string', 'max:50'],
             'footer_address' => ['nullable', 'string'],
             'footer_map_url' => ['nullable', 'url', 'max:2048'],
@@ -126,7 +125,6 @@ class WebsiteSettingController extends Controller
         $settings = WebsiteSetting::firstOrCreate([]);
 
         $settings->fill([
-            'footer_email' => $validated['footer_email'] ?? null,
             'footer_phone' => $validated['footer_phone'] ?? null,
             'footer_address' => $validated['footer_address'] ?? null,
             'footer_map_url' => $validated['footer_map_url'] ?? null,
@@ -135,7 +133,7 @@ class WebsiteSettingController extends Controller
         $settings->save();
 
         return redirect()
-            ->back()
-            ->with('success', 'Contact settings updated successfully.');
+            ->route('admin.website-settings.index')
+            ->with('success', 'Contact information updated successfully.');
     }
 }

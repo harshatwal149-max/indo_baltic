@@ -27,26 +27,24 @@ const defaultLinks = [
 const phoneLink = computed(() => {
     return footerPhone.value
         ? `tel:${footerPhone.value.replace(/[\s()-]/g, '')}`
-        : 'tel:+37128830685'
+        : ''
 })
 
 const emailLink = computed(() => {
     return footerEmail.value
         ? `mailto:${footerEmail.value}`
-        : 'mailto:info@indobaltictrade.lv'
+        : ''
 })
 
 const mapLink = computed(() => {
-    return footerMapUrl.value ||
-        'https://www.google.com/maps/search/?api=1&query=Maz%C4%81+Krasta+iela+37A%2C+Riga%2C+Latvia'
+    return footerMapUrl.value || ''
 })
 
 const mapEmbedUrl = computed(() => {
-    const address = footerAddress.value || 'Mazā Krasta iela 37A, Riga, Latvia'
     const url = footerMapUrl.value
 
     if (!url) {
-        return `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`
+        return ''
     }
 
     // Use Google Maps embed URL directly.
@@ -57,6 +55,7 @@ const mapEmbedUrl = computed(() => {
     // Convert Google Maps search URLs into embed URLs.
     try {
         const parsedUrl = new URL(url)
+
         const query = parsedUrl.searchParams.get('query')
             || parsedUrl.searchParams.get('q')
 
@@ -73,6 +72,14 @@ const mapEmbedUrl = computed(() => {
 const socialLinks = computed(() => {
     return Object.entries(footerSocialLinks.value || {})
         .filter(([, url]) => typeof url === 'string' && url.trim() !== '')
+})
+
+const hasContactInformation = computed(() => {
+    return Boolean(
+        footerPhone.value ||
+        footerEmail.value ||
+        footerAddress.value
+    )
 })
 
 onMounted(async () => {
@@ -189,7 +196,7 @@ onMounted(async () => {
             </div>
 
             <!-- COLUMN 3: CONTACT US -->
-            <div class="min-w-0">
+            <div v-if="hasContactInformation" class="min-w-0">
 
                 <h3 class="mb-3 text-lg font-extrabold text-white">
                     Contact Us
@@ -197,7 +204,9 @@ onMounted(async () => {
 
                 <div class="flex flex-col gap-3">
 
+                    <!-- Phone -->
                     <a
+                        v-if="footerPhone"
                         :href="phoneLink"
                         class="group flex items-start gap-3 text-sm leading-6 text-white/85 transition-colors hover:text-[#ffd15c]"
                     >
@@ -205,10 +214,12 @@ onMounted(async () => {
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.06 8.94a16 16 0 0 0 6 6l1.31-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7a2 2 0 0 1 1.72 2Z"/>
                         </svg>
 
-                        <span>{{ footerPhone || '+371 28 830 685' }}</span>
+                        <span>{{ footerPhone }}</span>
                     </a>
 
+                    <!-- Email -->
                     <a
+                        v-if="footerEmail"
                         :href="emailLink"
                         class="flex items-start gap-3 break-all text-sm leading-6 text-white/85 transition-colors hover:text-[#ffd15c]"
                     >
@@ -217,13 +228,15 @@ onMounted(async () => {
                             <path d="m22 7-10 6L2 7"/>
                         </svg>
 
-                        <span>{{ footerEmail || 'info@indobaltictrade.lv' }}</span>
+                        <span>{{ footerEmail }}</span>
                     </a>
 
+                    <!-- Address -->
                     <a
-                        :href="mapLink"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        v-if="footerAddress"
+                        :href="mapLink || undefined"
+                        :target="mapLink ? '_blank' : undefined"
+                        :rel="mapLink ? 'noopener noreferrer' : undefined"
                         class="flex items-start gap-3 text-sm leading-6 text-white/85 transition-colors hover:text-[#ffd15c]"
                     >
                         <svg class="mt-1 h-5 w-5 shrink-0 text-[#ffc12e]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -231,7 +244,7 @@ onMounted(async () => {
                             <circle cx="12" cy="10" r="2.5"/>
                         </svg>
 
-                        <span>{{ footerAddress || 'Mazā Krasta iela 37A, Riga, Latvia' }}</span>
+                        <span>{{ footerAddress }}</span>
                     </a>
 
                 </div>
@@ -239,14 +252,17 @@ onMounted(async () => {
             </div>
 
             <!-- COLUMN 4: REACH US -->
-            <div class="min-w-0">
+            <div v-if="footerMapUrl" class="min-w-0">
 
                 <h3 class="mb-3 text-lg font-extrabold text-white">
                     Reach Us
                 </h3>
 
-                <h4 class="mb-2 text-sm font-bold text-white">
-                    {{ footerAddress ? footerAddress.split(',').slice(-2).join(',').trim() : 'Riga, Latvia' }}
+                <h4
+                    v-if="footerAddress"
+                    class="mb-2 text-sm font-bold text-white"
+                >
+                    {{ footerAddress.split(',').slice(-2).join(',').trim() }}
                 </h4>
 
                 <a

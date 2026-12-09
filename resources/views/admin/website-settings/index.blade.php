@@ -107,6 +107,59 @@
         margin-top: 9px;
     }
 
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        display: block;
+        color: #092c59;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid #dfe5ed;
+        border-radius: 7px;
+        outline: none;
+        font-size: 13px;
+        color: #243247;
+        font-family: Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #092c59;
+    }
+
+    .form-group textarea {
+        min-height: 105px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    .form-help {
+        display: block;
+        color: #8a96a5;
+        font-size: 11px;
+        margin-top: 7px;
+    }
+
     .save-btn {
         background: #092c59;
         color: #fff;
@@ -144,7 +197,8 @@
     }
 
     @media (max-width: 700px) {
-        .upload-grid {
+        .upload-grid,
+        .form-grid {
             grid-template-columns: 1fr;
         }
 
@@ -159,7 +213,7 @@
 
     <div class="settings-intro">
         <h1>Website Branding</h1>
-        <p>Manage your website logo and favicon from one place.</p>
+        <p>Manage your website logo, favicon and contact information from one place.</p>
     </div>
 
     @if(session('success'))
@@ -176,6 +230,7 @@
         </div>
     @endif
 
+    {{-- Logo & Favicon Settings --}}
     <div class="settings-card">
 
         <h3>Logo & Favicon Settings</h3>
@@ -264,6 +319,71 @@
                     Save Website Settings
                 </button>
             </div>
+
+        </form>
+
+    </div>
+
+    {{-- Contact Information --}}
+    <div class="settings-card">
+
+        <h3>Contact Information</h3>
+
+        <p class="description">
+            Manage your business phone number, address and Google Maps location.
+            Leave any field blank to hide that information on the website.
+        </p>
+
+        <form action="{{ route('admin.contact-settings.update') }}"
+              method="POST">
+
+            @csrf
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="footer_phone">Phone Number</label>
+
+                    <input
+                        type="text"
+                        name="footer_phone"
+                        id="footer_phone"
+                        value="{{ old('footer_phone', $settings->footer_phone ?? '') }}"
+                        placeholder="+371 28 830 685"
+                    >
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="footer_address">Business Address</label>
+
+                    <textarea
+                        name="footer_address"
+                        id="footer_address"
+                        placeholder="Enter your complete business address..."
+                    >{{ old('footer_address', $settings->footer_address ?? '') }}</textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="footer_map_url">Google Maps Location URL</label>
+
+                    <input
+                        type="url"
+                        name="footer_map_url"
+                        id="footer_map_url"
+                        value="{{ old('footer_map_url', $settings->footer_map_url ?? '') }}"
+                        placeholder="https://maps.google.com/..."
+                    >
+
+                    <span class="form-help">
+                        Paste the Google Maps link for your business location.
+                    </span>
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Contact Information
+            </button>
 
         </form>
 

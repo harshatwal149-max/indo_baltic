@@ -177,14 +177,6 @@
                 <span>▤</span>
                 <span class="nav-text">Footer Settings</span>
             </a>
-
-            {{-- Contact Settings --}}
-            <a href="{{ route('admin.contact-settings.index') }}"
-               class="{{ request()->routeIs('admin.contact-settings.*') ? 'active' : '' }}">
-                <span>✉</span>
-                <span class="nav-text">Contact Settings</span>
-            </a>
-
         </div>
     </details>
 
