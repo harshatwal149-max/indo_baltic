@@ -34,7 +34,7 @@ onMounted(async () => {
 
         <!-- TOP INFORMATION BAR -->
         <div class="bg-gradient-to-r from-[#f28b13] via-[#a51b27] to-[#790d20] text-white">
-            <div class="mx-auto flex min-h-[34px] w-[94%] max-w-[1450px] items-center justify-between gap-3 py-2">
+            <div class="mx-auto flex min-h-[40px] w-[94%] max-w-[1450px] items-center justify-between gap-3 py-2">
 
                 <!-- CONTACT DETAILS -->
                 <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-semibold sm:text-[11px] lg:gap-x-6">
@@ -79,6 +79,7 @@ onMounted(async () => {
 
                 <!-- SOCIAL ICONS -->
                 <div class="hidden shrink-0 items-center gap-3 sm:flex">
+
                     <!-- FACEBOOK -->
                     <span aria-label="Facebook" title="Facebook" class="flex h-5 w-5 items-center justify-center text-white transition hover:text-[#ffe3a1]">
                         <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor">
@@ -105,12 +106,12 @@ onMounted(async () => {
 
         <!-- MAIN HEADER -->
         <header class="border-b border-slate-200/80 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
-            <div class="mx-auto flex min-h-[76px] w-[94%] max-w-[1450px] items-center justify-between gap-3 lg:min-h-[82px] lg:gap-5">
+            <div class="relative mx-auto flex min-h-[86px] w-[94%] max-w-[1450px] items-center justify-between gap-4">
 
-                <!-- LOGO -->
+                <!-- LOGO LEFT -->
                 <RouterLink
                     to="/"
-                    class="flex min-w-0 shrink items-center"
+                    class="relative z-10 flex min-w-0 shrink items-center"
                     @click="menuOpen = false"
                 >
                     <img
@@ -122,13 +123,13 @@ onMounted(async () => {
                     />
                 </RouterLink>
 
-                <!-- DESKTOP NAVIGATION -->
-                <nav class="hidden flex-1 items-center justify-center gap-7 lg:flex xl:gap-10">
+                <!-- DESKTOP NAVIGATION EXACT CENTER -->
+                <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center justify-center gap-10 lg:flex xl:gap-12">
                     <RouterLink
                         v-for="link in navLinks"
                         :key="link.to"
                         :to="link.to"
-                        class="relative whitespace-nowrap py-3 text-[14px] font-semibold text-slate-600 transition-colors duration-200 hover:text-[#94152a] after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-0 after:rounded-full after:bg-[#e6a323] after:transition-all after:duration-300 hover:after:w-full"
+                        class="relative whitespace-nowrap py-3 text-[15px] font-semibold text-slate-600 transition-colors duration-200 hover:text-[#94152a] after:absolute after:bottom-0 after:left-0 after:h-[3px] after:w-0 after:rounded-full after:bg-[#e6a323] after:transition-all after:duration-300 hover:after:w-full"
                         active-class="!text-[#94152a] after:!w-full"
                         exact-active-class="!text-[#94152a] after:!w-full"
                     >
@@ -139,7 +140,7 @@ onMounted(async () => {
                 <!-- RIGHT CTA -->
                 <RouterLink
                     to="/contact"
-                    class="hidden shrink-0 items-center gap-3 rounded-lg bg-[#94152a] px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[#720d1c] hover:shadow-md lg:inline-flex"
+                    class="relative z-10 hidden shrink-0 items-center gap-3 rounded-lg bg-[#94152a] px-6 py-3 text-sm font-bold text-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[#720d1c] hover:shadow-md lg:inline-flex"
                 >
                     Get in Touch
                     <span class="text-lg leading-none text-[#f5c45b]">→</span>
@@ -151,7 +152,7 @@ onMounted(async () => {
                     @click="menuOpen = !menuOpen"
                     :aria-expanded="menuOpen"
                     aria-label="Toggle navigation menu"
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-[#94152a] transition hover:border-[#94152a] hover:bg-red-50 lg:hidden"
+                    class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-[#94152a] transition hover:border-[#94152a] hover:bg-red-50 lg:hidden"
                 >
                     <svg
                         v-if="!menuOpen"
@@ -212,5 +213,5 @@ onMounted(async () => {
     </div>
 
     <!-- HEADER CONTENT SPACING -->
-    <div class="h-[110px] w-full sm:h-[110px] lg:h-[116px]"></div>
+    <div class="h-[102px] w-full sm:h-[110px] lg:h-[126px]"></div>
 </template>

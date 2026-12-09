@@ -20,12 +20,12 @@ function submitForm() {
     <div class="min-h-screen overflow-hidden bg-[#fffdf9] text-[#17233b]">
 
         <!-- PAGE HERO -->
-        <section class="relative isolate overflow-hidden bg-gradient-to-br from-[#8f1028] via-[#790d23] to-[#510b1b] px-5 py-16 text-white sm:py-20 lg:py-24">
+        <section class="relative isolate overflow-hidden bg-gradient-to-br from-[#8f1028] via-[#790d23] to-[#510b1b] py-16 text-white sm:py-20 lg:py-24">
             <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#f7a51b] via-[#ffd15c] to-[#188044]"></div>
             <div class="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border-[50px] border-white/[0.04]"></div>
             <div class="pointer-events-none absolute -bottom-36 -left-20 h-80 w-80 rounded-full bg-[#f3a51b]/10 blur-3xl"></div>
 
-            <div class="relative mx-auto max-w-[1450px]">
+            <div class="relative mx-auto w-[92%] max-w-[1450px]">
                 <p class="mb-4 inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.24em] text-[#ffd15c] sm:text-sm">
                     <span class="h-[3px] w-9 rounded-full bg-[#ffd15c]"></span>
                     Get In Touch
@@ -50,8 +50,8 @@ function submitForm() {
         </section>
 
         <!-- CONTACT CONTENT -->
-        <section class="px-5 py-14 sm:py-16 lg:px-8 lg:py-20">
-            <div class="mx-auto grid max-w-[1450px] items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:gap-14">
+        <section class="py-14 sm:py-16 lg:py-20">
+            <div class="mx-auto grid w-[92%] max-w-[1450px] items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:gap-14">
 
                 <!-- CONTACT DETAILS -->
                 <div class="min-w-0">
@@ -256,8 +256,8 @@ function submitForm() {
         </section>
 
         <!-- LOCATION MAP -->
-        <section class="px-5 pb-14 sm:px-8 lg:px-8 lg:pb-20">
-            <div class="mx-auto max-w-[1450px] overflow-hidden rounded-3xl border border-[#eee5df] bg-white shadow-[0_8px_28px_rgba(24,35,59,0.06)]">
+        <section class="pb-14 lg:pb-20">
+            <div class="mx-auto w-[92%] max-w-[1450px] overflow-hidden rounded-3xl border border-[#eee5df] bg-white shadow-[0_8px_28px_rgba(24,35,59,0.06)]">
                 <div class="flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                     <div>
                         <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#a51630]">Find Us</p>

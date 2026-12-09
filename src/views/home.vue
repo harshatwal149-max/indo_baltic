@@ -1,3 +1,4 @@
+
 <script setup>
 const iconPaths = {
   ship: 'M3 17l2-5h14l2 5-9 4-9-4z M5 12V5h8v7 M13 8h4l2 4 M8 17v.01 M12 18v.01 M16 17v.01',
