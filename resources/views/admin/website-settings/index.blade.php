@@ -213,7 +213,7 @@
 
     <div class="settings-intro">
         <h1>Website Branding</h1>
-        <p>Manage your website logo, favicon and contact information from one place.</p>
+        <p>Manage your website logo, favicon and business contact information from one place.</p>
     </div>
 
     @if(session('success'))
@@ -324,14 +324,15 @@
 
     </div>
 
-    {{-- Contact Information --}}
+    {{-- Business Contact Information --}}
     <div class="settings-card">
 
-        <h3>Contact Information</h3>
+        <h3>Business Contact Information</h3>
 
         <p class="description">
-            Manage your business phone number, address and Google Maps location.
-            Leave any field blank to hide that information on the website.
+            Manage your business phone, email, address and Google Maps location
+            from this section. Leave any field blank to hide that information
+            wherever it is displayed on the website.
         </p>
 
         <form action="{{ route('admin.contact-settings.update') }}"
@@ -341,8 +342,9 @@
 
             <div class="form-grid">
 
-                <div class="form-group full-width">
-                    <label for="footer_phone">Phone Number</label>
+                {{-- Business Phone --}}
+                <div class="form-group">
+                    <label for="footer_phone">Business Phone</label>
 
                     <input
                         type="text"
@@ -353,6 +355,20 @@
                     >
                 </div>
 
+                {{-- Business Email --}}
+                <div class="form-group">
+                    <label for="footer_email">Business Email</label>
+
+                    <input
+                        type="email"
+                        name="footer_email"
+                        id="footer_email"
+                        value="{{ old('footer_email', $settings->footer_email ?? '') }}"
+                        placeholder="info@indobaltictrade.lv"
+                    >
+                </div>
+
+                {{-- Business Address --}}
                 <div class="form-group full-width">
                     <label for="footer_address">Business Address</label>
 
@@ -363,8 +379,9 @@
                     >{{ old('footer_address', $settings->footer_address ?? '') }}</textarea>
                 </div>
 
+                {{-- Google Maps URL --}}
                 <div class="form-group full-width">
-                    <label for="footer_map_url">Google Maps Location URL</label>
+                    <label for="footer_map_url">Google Maps URL</label>
 
                     <input
                         type="url"

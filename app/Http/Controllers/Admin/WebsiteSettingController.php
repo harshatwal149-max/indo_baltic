@@ -17,12 +17,18 @@ class WebsiteSettingController extends Controller
         return view('admin.website-settings.index', compact('settings'));
     }
 
-    // Update Website Branding Settings
+    // Update Website Branding and Contact Settings
     public function update(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'logo' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
             'favicon' => ['nullable', 'file', 'mimes:png,jpg,jpeg,ico,webp', 'max:1024'],
+
+            // Contact Information
+            'footer_phone' => ['nullable', 'string', 'max:50'],
+            'footer_email' => ['nullable', 'email', 'max:255'],
+            'footer_address' => ['nullable', 'string'],
+            'footer_map_url' => ['nullable', 'url', 'max:2048'],
         ]);
 
         $settings = WebsiteSetting::firstOrCreate([]);
@@ -43,11 +49,17 @@ class WebsiteSettingController extends Controller
             $settings->favicon = $request->file('favicon')->store('website', 'public');
         }
 
+        // Save Contact Information
+        $settings->footer_phone = $validated['footer_phone'] ?? null;
+        $settings->footer_email = $validated['footer_email'] ?? null;
+        $settings->footer_address = $validated['footer_address'] ?? null;
+        $settings->footer_map_url = $validated['footer_map_url'] ?? null;
+
         $settings->save();
 
         return redirect()
             ->back()
-            ->with('success', 'Website logo and favicon updated successfully.');
+            ->with('success', 'Website settings updated successfully.');
     }
 
     // Show Footer Settings Page
@@ -66,10 +78,6 @@ class WebsiteSettingController extends Controller
             'footer_tagline' => ['nullable', 'string', 'max:255'],
 
             'footer_links' => ['nullable', 'json'],
-            'footer_phone' => ['nullable', 'string', 'max:50'],
-            'footer_email' => ['nullable', 'email', 'max:255'],
-            'footer_address' => ['nullable', 'string'],
-            'footer_map_url' => ['nullable', 'url', 'max:2048'],
 
             'copyright_text' => ['nullable', 'string', 'max:255'],
 
@@ -85,11 +93,6 @@ class WebsiteSettingController extends Controller
             'footer_links' => !empty($validated['footer_links'])
                 ? json_decode($validated['footer_links'], true)
                 : null,
-
-            'footer_phone' => $validated['footer_phone'] ?? null,
-            'footer_email' => $validated['footer_email'] ?? null,
-            'footer_address' => $validated['footer_address'] ?? null,
-            'footer_map_url' => $validated['footer_map_url'] ?? null,
 
             'copyright_text' => $validated['copyright_text'] ?? null,
 
@@ -118,6 +121,7 @@ class WebsiteSettingController extends Controller
     {
         $validated = $request->validate([
             'footer_phone' => ['nullable', 'string', 'max:50'],
+            'footer_email' => ['nullable', 'email', 'max:255'],
             'footer_address' => ['nullable', 'string'],
             'footer_map_url' => ['nullable', 'url', 'max:2048'],
         ]);
@@ -126,6 +130,7 @@ class WebsiteSettingController extends Controller
 
         $settings->fill([
             'footer_phone' => $validated['footer_phone'] ?? null,
+            'footer_email' => $validated['footer_email'] ?? null,
             'footer_address' => $validated['footer_address'] ?? null,
             'footer_map_url' => $validated['footer_map_url'] ?? null,
         ]);
