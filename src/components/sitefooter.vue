@@ -43,8 +43,31 @@ const mapLink = computed(() => {
 
 const mapEmbedUrl = computed(() => {
     const address = footerAddress.value || 'Mazā Krasta iela 37A, Riga, Latvia'
+    const url = footerMapUrl.value
 
-    return `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`
+    if (!url) {
+        return `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`
+    }
+
+    // Use Google Maps embed URL directly.
+    if (url.includes('output=embed') || url.includes('/embed')) {
+        return url
+    }
+
+    // Convert Google Maps search URLs into embed URLs.
+    try {
+        const parsedUrl = new URL(url)
+        const query = parsedUrl.searchParams.get('query')
+            || parsedUrl.searchParams.get('q')
+
+        if (query) {
+            return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&output=embed`
+        }
+    } catch (error) {
+        console.error('Invalid Google Maps URL:', error)
+    }
+
+    return url
 })
 
 const socialLinks = computed(() => {

@@ -116,6 +116,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/footer-settings', [WebsiteSettingController::class, 'footerUpdate'])
         ->name('footer-settings.update');
 
+    // Contact Settings
+    Route::get('/contact-settings', [WebsiteSettingController::class, 'contactIndex'])
+        ->name('contact-settings.index');
+
+    Route::post('/contact-settings', [WebsiteSettingController::class, 'contactUpdate'])
+        ->name('contact-settings.update');
+
     // Admin Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');

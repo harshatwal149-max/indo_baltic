@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 
 const form = ref({
     name: '',
@@ -10,6 +10,84 @@ const form = ref({
 })
 
 const submitted = ref(false)
+
+const footerEmail = ref('')
+const footerPhone = ref('')
+const footerAddress = ref('')
+const footerMapUrl = ref('')
+
+const defaultEmail = 'info@indobaltictrade.lv'
+const defaultPhone = '+371 28 830 685'
+const defaultAddress = 'Mazā Krasta iela 37A, Riga, Latvia'
+
+const emailValue = computed(() => footerEmail.value || defaultEmail)
+const phoneValue = computed(() => footerPhone.value || defaultPhone)
+const addressValue = computed(() => footerAddress.value || defaultAddress)
+
+const phoneLink = computed(() => {
+    return `tel:${phoneValue.value.replace(/[\s()-]/g, '')}`
+})
+
+const emailLink = computed(() => `mailto:${emailValue.value}`)
+
+const defaultMapUrl =
+    'https://www.google.com/maps/search/?api=1&query=Maz%C4%81+Krasta+iela+37A%2C+Riga%2C+Latvia'
+
+const mapLink = computed(() => footerMapUrl.value || defaultMapUrl)
+
+const mapEmbedUrl = computed(() => {
+    const url = footerMapUrl.value
+
+    if (!url) {
+        return 'https://maps.google.com/maps?q=Maz%C4%81%20Krasta%20iela%2037A%2C%20Riga%2C%20Latvia&t=&z=14&ie=UTF8&iwloc=&output=embed'
+    }
+
+    // Google Maps embed URL can be used directly.
+    if (url.includes('output=embed') || url.includes('/embed')) {
+        return url
+    }
+
+    // Convert a Google Maps search URL into an embed URL.
+    try {
+        const parsedUrl = new URL(url)
+        const query = parsedUrl.searchParams.get('query')
+            || parsedUrl.searchParams.get('q')
+
+        if (query) {
+            return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&output=embed`
+        }
+    } catch (error) {
+        console.error('Invalid Google Maps URL:', error)
+    }
+
+    // Other URLs are returned as provided.
+    return url
+})
+
+onMounted(async () => {
+    try {
+        const response = await fetch('/website-settings-data', {
+            cache: 'no-store',
+            headers: {
+                Accept: 'application/json',
+            },
+        })
+
+        if (!response.ok) {
+            throw new Error('Unable to load website settings')
+        }
+
+        const settings = await response.json()
+
+        footerEmail.value = settings.footer_email || ''
+        footerPhone.value = settings.footer_phone || ''
+        footerAddress.value = settings.footer_address || ''
+        footerMapUrl.value = settings.footer_map_url || ''
+
+    } catch (error) {
+        console.error('Contact page settings loading error:', error)
+    }
+})
 
 function submitForm() {
     submitted.value = true
@@ -25,7 +103,7 @@ function submitForm() {
             <div class="pointer-events-none absolute -right-24 -top-28 h-96 w-96 rounded-full border-[50px] border-white/[0.04]"></div>
             <div class="pointer-events-none absolute -bottom-36 -left-20 h-80 w-80 rounded-full bg-[#f3a51b]/10 blur-3xl"></div>
 
-            <div class="relative mx-auto w-[92%] w-[92%]">
+            <div class="relative mx-auto w-[92%]">
                 <p class="mb-4 inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.24em] text-[#ffd15c] sm:text-sm">
                     <span class="h-[3px] w-9 rounded-full bg-[#ffd15c]"></span>
                     Get In Touch
@@ -51,7 +129,7 @@ function submitForm() {
 
         <!-- CONTACT CONTENT -->
         <section class="py-14 sm:py-16 lg:py-20">
-            <div class="mx-auto grid w-[92%] w-[92%] items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:gap-14">
+            <div class="mx-auto grid w-[92%] items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:gap-14">
 
                 <!-- CONTACT DETAILS -->
                 <div class="min-w-0">
@@ -69,9 +147,10 @@ function submitForm() {
                     </p>
 
                     <div class="mt-8 space-y-4">
+
                         <!-- EMAIL -->
                         <a
-                            href="mailto:info@indobaltictrade.lv"
+                            :href="emailLink"
                             class="group flex items-center gap-4 rounded-2xl border border-[#eee5df] bg-white p-4 shadow-[0_4px_18px_rgba(24,35,59,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#e8c477] hover:shadow-md sm:p-5"
                         >
                             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff3dc] text-[#8f1028] transition group-hover:bg-[#8f1028] group-hover:text-white">
@@ -80,16 +159,20 @@ function submitForm() {
                                     <path d="m3 7 9 6 9-6"/>
                                 </svg>
                             </span>
+
                             <span class="min-w-0">
                                 <span class="block text-xs font-bold uppercase tracking-wider text-[#a51630]">Email Address</span>
-                                <span class="mt-1 block break-all text-sm font-semibold text-[#10294b] sm:text-base">info@indobaltictrade.lv</span>
+                                <span class="mt-1 block break-all text-sm font-semibold text-[#10294b] sm:text-base">
+                                    {{ emailValue }}
+                                </span>
                             </span>
+
                             <span class="ml-auto text-lg text-[#c18a20] transition group-hover:translate-x-1">→</span>
                         </a>
 
                         <!-- PHONE -->
                         <a
-                            href="tel:+37128830685"
+                            :href="phoneLink"
                             class="group flex items-center gap-4 rounded-2xl border border-[#eee5df] bg-white p-4 shadow-[0_4px_18px_rgba(24,35,59,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#e8c477] hover:shadow-md sm:p-5"
                         >
                             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff3dc] text-[#8f1028] transition group-hover:bg-[#8f1028] group-hover:text-white">
@@ -97,16 +180,20 @@ function submitForm() {
                                     <path d="M5 4h3l2 5-2.5 1.8a15 15 0 0 0 5.7 5.7L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>
                                 </svg>
                             </span>
+
                             <span class="min-w-0">
                                 <span class="block text-xs font-bold uppercase tracking-wider text-[#a51630]">Phone Number</span>
-                                <span class="mt-1 block text-sm font-semibold text-[#10294b] sm:text-base">+371 28 830 685</span>
+                                <span class="mt-1 block text-sm font-semibold text-[#10294b] sm:text-base">
+                                    {{ phoneValue }}
+                                </span>
                             </span>
+
                             <span class="ml-auto text-lg text-[#c18a20] transition group-hover:translate-x-1">→</span>
                         </a>
 
                         <!-- LOCATION -->
                         <a
-                            href="https://www.google.com/maps/search/?api=1&query=Maz%C4%81+Krasta+iela+37A%2C+Riga%2C+Latvia"
+                            :href="mapLink"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="group flex items-center gap-4 rounded-2xl border border-[#eee5df] bg-white p-4 shadow-[0_4px_18px_rgba(24,35,59,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#e8c477] hover:shadow-md sm:p-5"
@@ -117,12 +204,14 @@ function submitForm() {
                                     <circle cx="12" cy="10" r="2.5"/>
                                 </svg>
                             </span>
+
                             <span class="min-w-0">
                                 <span class="block text-xs font-bold uppercase tracking-wider text-[#a51630]">Our Location</span>
                                 <span class="mt-1 block text-sm font-semibold leading-6 text-[#10294b] sm:text-base">
-                                    Mazā Krasta iela 37A, Riga, Latvia
+                                    {{ addressValue }}
                                 </span>
                             </span>
+
                             <span class="ml-auto text-lg text-[#c18a20] transition group-hover:translate-x-1">→</span>
                         </a>
                     </div>
@@ -257,14 +346,18 @@ function submitForm() {
 
         <!-- LOCATION MAP -->
         <section class="pb-14 lg:pb-20">
-            <div class="mx-auto w-[92%] w-[92%] overflow-hidden rounded-3xl border border-[#eee5df] bg-white shadow-[0_8px_28px_rgba(24,35,59,0.06)]">
+            <div class="mx-auto w-[92%] overflow-hidden rounded-3xl border border-[#eee5df] bg-white shadow-[0_8px_28px_rgba(24,35,59,0.06)]">
+
                 <div class="flex flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                     <div>
                         <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#a51630]">Find Us</p>
-                        <h2 class="mt-1 text-xl font-extrabold text-[#10294b] sm:text-2xl">Visit Us in Riga, Latvia</h2>
+                        <h2 class="mt-1 text-xl font-extrabold text-[#10294b] sm:text-2xl">
+                            Visit Us in {{ addressValue }}
+                        </h2>
                     </div>
+
                     <a
-                        href="https://www.google.com/maps/search/?api=1&query=Maz%C4%81+Krasta+iela+37A%2C+Riga%2C+Latvia"
+                        :href="mapLink"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="inline-flex items-center gap-2 text-sm font-extrabold text-[#8f1028] transition hover:text-[#c17a00]"
@@ -272,9 +365,10 @@ function submitForm() {
                         Open in Google Maps <span>↗</span>
                     </a>
                 </div>
+
                 <iframe
-                    title="Indo-Baltic Trade location in Riga"
-                    src="https://maps.google.com/maps?q=Maz%C4%81%20Krasta%20iela%2037A%2C%20Riga%2C%20Latvia&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    title="Indo-Baltic Trade location"
+                    :src="mapEmbedUrl"
                     class="h-64 w-full border-0 sm:h-80 lg:h-[390px]"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"

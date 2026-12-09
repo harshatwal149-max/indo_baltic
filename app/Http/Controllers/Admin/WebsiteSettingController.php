@@ -81,14 +81,18 @@ class WebsiteSettingController extends Controller
         $settings->fill([
             'footer_description' => $validated['footer_description'] ?? null,
             'footer_tagline' => $validated['footer_tagline'] ?? null,
+
             'footer_links' => !empty($validated['footer_links'])
                 ? json_decode($validated['footer_links'], true)
                 : null,
+
             'footer_phone' => $validated['footer_phone'] ?? null,
             'footer_email' => $validated['footer_email'] ?? null,
             'footer_address' => $validated['footer_address'] ?? null,
             'footer_map_url' => $validated['footer_map_url'] ?? null,
+
             'copyright_text' => $validated['copyright_text'] ?? null,
+
             'footer_social_links' => !empty($validated['footer_social_links'])
                 ? json_decode($validated['footer_social_links'], true)
                 : null,
@@ -99,5 +103,39 @@ class WebsiteSettingController extends Controller
         return redirect()
             ->back()
             ->with('success', 'Footer settings updated successfully.');
+    }
+
+    // Show Contact Settings Page
+    public function contactIndex()
+    {
+        $settings = WebsiteSetting::first();
+
+        return view('admin.contact-settings.index', compact('settings'));
+    }
+
+    // Update Contact Settings
+    public function contactUpdate(Request $request)
+    {
+        $validated = $request->validate([
+            'footer_email' => ['nullable', 'email', 'max:255'],
+            'footer_phone' => ['nullable', 'string', 'max:50'],
+            'footer_address' => ['nullable', 'string'],
+            'footer_map_url' => ['nullable', 'url', 'max:2048'],
+        ]);
+
+        $settings = WebsiteSetting::firstOrCreate([]);
+
+        $settings->fill([
+            'footer_email' => $validated['footer_email'] ?? null,
+            'footer_phone' => $validated['footer_phone'] ?? null,
+            'footer_address' => $validated['footer_address'] ?? null,
+            'footer_map_url' => $validated['footer_map_url'] ?? null,
+        ]);
+
+        $settings->save();
+
+        return redirect()
+            ->back()
+            ->with('success', 'Contact settings updated successfully.');
     }
 }

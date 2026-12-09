@@ -150,7 +150,11 @@
 
     {{-- Website Management Dropdown --}}
     <details class="website-menu"
-        {{ request()->routeIs('admin.website-settings.*', 'admin.footer-settings.*') ? 'open' : '' }}>
+        {{ request()->routeIs(
+            'admin.website-settings.*',
+            'admin.footer-settings.*',
+            'admin.contact-settings.*'
+        ) ? 'open' : '' }}>
 
         <summary title="Website Management">
             <span class="nav-icon">⚙</span>
@@ -160,16 +164,25 @@
 
         <div class="website-submenu">
 
+            {{-- Website Settings --}}
             <a href="{{ route('admin.website-settings.index') }}"
                class="{{ request()->routeIs('admin.website-settings.*') ? 'active' : '' }}">
                 <span>◇</span>
                 <span class="nav-text">Website Settings</span>
             </a>
 
+            {{-- Footer Settings --}}
             <a href="{{ route('admin.footer-settings.index') }}"
                class="{{ request()->routeIs('admin.footer-settings.*') ? 'active' : '' }}">
                 <span>▤</span>
                 <span class="nav-text">Footer Settings</span>
+            </a>
+
+            {{-- Contact Settings --}}
+            <a href="{{ route('admin.contact-settings.index') }}"
+               class="{{ request()->routeIs('admin.contact-settings.*') ? 'active' : '' }}">
+                <span>✉</span>
+                <span class="nav-text">Contact Settings</span>
             </a>
 
         </div>

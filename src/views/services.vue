@@ -155,11 +155,28 @@ onMounted(loadServices)
                                 loading="lazy"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             />
+
+                            <!-- SERVICE IMAGE PLACEHOLDER SVG -->
                             <div
                                 v-else
-                                class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#fff4df] to-[#f7e5d9] text-6xl"
+                                class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#fff4df] to-[#f7e5d9]"
                             >
-                                🌍
+                                <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.4"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    class="h-16 w-16 text-[#8f1028]"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="3" y="7" width="18" height="13" rx="2"/>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    <path d="M3 12h18"/>
+                                    <path d="M10 12v2h4v-2"/>
+                                </svg>
                             </div>
 
                             <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071e3c]/55 to-transparent"></div>
@@ -193,14 +210,38 @@ onMounted(loadServices)
                     </article>
                 </div>
 
+                <!-- NO SERVICES AVAILABLE -->
                 <div
                     v-else
                     class="rounded-2xl border border-[#eee5df] bg-white px-6 py-14 text-center shadow-sm"
                 >
-                    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#fff3dc] text-2xl">
-                        🌍
+                    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#fff3dc] text-[#8f1028]">
+
+                        <!-- PROFESSIONAL SVG ICON -->
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="h-7 w-7"
+                            aria-hidden="true"
+                        >
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V7l7-4 7 4v14"/>
+                            <path d="M9 21v-5h6v5"/>
+                            <path d="M9 9h.01"/>
+                            <path d="M15 9h.01"/>
+                            <path d="M9 12h.01"/>
+                            <path d="M15 12h.01"/>
+                        </svg>
+
                     </div>
+
                     <h3 class="text-xl font-extrabold text-[#10294b]">No services available</h3>
+
                     <p class="mt-2 text-sm leading-6 text-slate-600">
                         Please check back soon for our available services.
                     </p>
@@ -213,17 +254,21 @@ onMounted(loadServices)
             <div class="relative mx-auto w-[92%] overflow-hidden rounded-3xl bg-gradient-to-r from-[#8f1028] via-[#790d23] to-[#510b1b] px-7 py-12 text-white shadow-[0_18px_45px_rgba(103,12,33,0.16)] sm:px-10 sm:py-14 lg:px-16">
                 <div class="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-[#f3a51b]/15 to-transparent"></div>
                 <div class="absolute right-10 top-1/2 hidden h-56 w-56 -translate-y-1/2 rounded-full border border-white/10 lg:block"></div>
+
                 <div class="relative max-w-3xl">
                     <p class="mb-4 text-xs font-extrabold uppercase tracking-[0.22em] text-[#ffd15c] sm:text-sm">
                         Let's Work Together
                     </p>
+
                     <h2 class="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
                         Looking for the Right Opportunity?
                     </h2>
+
                     <p class="mt-5 max-w-2xl text-sm leading-7 text-white/85 sm:text-base">
                         Get in touch with our team and let us understand how we can
                         help you move forward.
                     </p>
+
                     <RouterLink
                         to="/contact"
                         class="mt-8 inline-flex items-center rounded-full bg-white px-7 py-3.5 text-sm font-extrabold text-[#8f1028] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-[#ffd15c] hover:text-[#10294b]"

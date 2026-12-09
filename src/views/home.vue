@@ -103,19 +103,19 @@ const photo = (id, width = 900) =>
 
       <!-- HERO CONTAINER ALIGNED WITH HEADER -->
       <div class="mx-auto flex w-[94%] w-[92%] items-center py-20">
-        <div class="max-w-[680px]">
+        <div class="max-w-[920px]">
 
           <p class="mb-5 text-xs font-extrabold uppercase tracking-[0.22em] text-[#94152a] sm:text-sm">
             Your trusted partner in Europe
           </p>
 
-          <h1 class="text-4xl font-black leading-[1.08] tracking-tight text-[#10294f] sm:text-5xl md:text-6xl lg:text-[68px]">
+          <h1 class="text-4xl font-black leading-[1.08] tracking-tight text-[#10294f] sm:text-5xl md:text-6xl lg:text-[76px] xl:text-[82px]">
             Connecting<br />
             Europe &amp; Asia.
             <span class="mt-1 block text-[#94152a]">Creating Opportunities.</span>
           </h1>
 
-          <p class="mt-6 max-w-[570px] text-base font-medium leading-7 text-[#26364c] sm:text-lg sm:leading-8">
+          <p class="mt-6 max-w-[720px] text-base font-medium leading-7 text-[#26364c] sm:text-lg sm:leading-8 lg:text-xl">
             Trade, accommodation, digital commerce and practical cross-border services —
             coordinated from Latvia.
           </p>
