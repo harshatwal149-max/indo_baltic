@@ -147,7 +147,7 @@
 
     <div class="settings-intro">
         <h1>Manage Website Footer</h1>
-        <p>Update your website footer content, contact information and social media links.</p>
+        <p>Update your website footer content and social media links.</p>
     </div>
 
     @if(session('success'))
@@ -223,67 +223,6 @@
                 <span class="form-help">
                     Enter valid JSON with label and url properties.
                 </span>
-            </div>
-
-        </div>
-
-        {{-- Contact Information --}}
-        <div class="settings-card">
-
-            <h3>Footer Contact Information</h3>
-
-            <p class="description">
-                Update your business phone, email, address and map location.
-            </p>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    <label for="footer_phone">Contact Phone</label>
-
-                    <input
-                        type="text"
-                        name="footer_phone"
-                        id="footer_phone"
-                        value="{{ old('footer_phone', $settings->footer_phone ?? '') }}"
-                        placeholder="+371 28 830 685"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="footer_email">Contact Email</label>
-
-                    <input
-                        type="email"
-                        name="footer_email"
-                        id="footer_email"
-                        value="{{ old('footer_email', $settings->footer_email ?? '') }}"
-                        placeholder="info@indobaltictrade.lv"
-                    >
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="footer_address">Business Address</label>
-
-                    <textarea
-                        name="footer_address"
-                        id="footer_address"
-                        placeholder="Enter your business address..."
-                    >{{ old('footer_address', $settings->footer_address ?? '') }}</textarea>
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="footer_map_url">Google Maps URL</label>
-
-                    <input
-                        type="url"
-                        name="footer_map_url"
-                        id="footer_map_url"
-                        value="{{ old('footer_map_url', $settings->footer_map_url ?? '') }}"
-                        placeholder="https://maps.google.com/..."
-                    >
-                </div>
-
             </div>
 
         </div>
