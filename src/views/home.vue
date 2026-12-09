@@ -23,31 +23,31 @@ const services = [
   {
     title: 'Import & Export',
     description: 'Global sourcing, supplier coordination and trade support.',
-    image: 'photo-1578575437130-527eed3abbec',
+    image: '/images/furniture/01-living-room.webp',
     icon: 'ship',
   },
   {
     title: 'Hostel',
     description: 'Comfortable stays in Riga for travellers and students.',
-    image: 'photo-1611892440504-42a792e24d32',
+    image: '/images/furniture/02-bedroom.webp',
     icon: 'bed',
   },
   {
     title: 'E-commerce',
     description: 'Online retail and product distribution.',
-    image: 'photo-1556742049-0cfed4f6a45d',
+    image: '/images/furniture/03-dining-room.webp',
     icon: 'cart',
   },
   {
     title: 'Immigration',
     description: 'Relocation guidance and documentation support.',
-    image: 'photo-1554224155-6726b3ff858f',
+    image: '/images/furniture/04-wardrobe.webp',
     icon: 'globe',
   },
   {
     title: 'Jobs',
     description: 'Employment opportunities and recruitment services.',
-    image: 'photo-1521737711867-e3b97375f902',
+    image: '/images/furniture/05-home-office.webp',
     icon: 'briefcase',
   },
 ]
@@ -163,7 +163,7 @@ const photo = (id, width = 900) =>
         >
           <div class="h-48 overflow-hidden sm:h-52 lg:h-56">
             <img
-              :src="photo(service.image, 700)"
+              :src="service.image"
               :alt="service.title"
               class="h-full w-full object-cover transition duration-700 group-hover:scale-110"
               loading="lazy"
