@@ -118,6 +118,7 @@ const defaultHero = {
 }
 
 const hero = ref({ ...defaultHero })
+const heroLoading = ref(true)
 
 async function loadHeroBanner() {
     try {
@@ -144,6 +145,8 @@ async function loadHeroBanner() {
         }
     } catch (error) {
         console.error('Homepage hero banner loading error:', error)
+    } finally {
+        heroLoading.value = false
     }
 }
 
@@ -161,18 +164,19 @@ onMounted(loadHeroBanner)
     <div class="min-h-screen overflow-hidden bg-[#fffdf9] text-[#10294f]">
 
         <!-- HERO -->
-        <section class="relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#fffaf3] sm:min-h-[560px] lg:min-h-[590px]">
+        <section :aria-busy="heroLoading" class="relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#fffaf3] sm:min-h-[560px] lg:min-h-[590px]">
             <img
+                v-if="!heroLoading"
                 :src="hero.image"
                 @error="handleHeroImageError"
                 alt=""
-                class="absolute inset-0 -z-20 h-full w-full scale-[1.01] object-cover object-center blur-[0.6px]"
+                class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
             />
 
-            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#fffaf3]/88 via-[#fffaf3]/62 to-[#fffaf3]/08"></div>
+            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#fffaf3]/75 via-[#fffaf3]/30 to-transparent"></div>
 
             <!-- HERO CONTAINER ALIGNED WITH HEADER -->
-            <div class="mx-auto flex w-[92%] items-center py-20">
+            <div v-if="!heroLoading" class="mx-auto flex w-[92%] items-center py-20">
                 <div class="w-full min-w-0 max-w-[1100px]">
 
                     <p v-if="hero.subtitle" class="mb-5 text-[13px] font-extrabold uppercase tracking-[0.22em] text-[#94152a] md:text-[15px]">
