@@ -2,11 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\WebsiteSettingController;
 use App\Http\Controllers\ContactController;
+use App\Models\AboutPage;
 use App\Models\Service;
 use App\Models\Enquiry;
 use App\Models\WebsiteSetting;
@@ -21,7 +23,6 @@ Route::get('/website-settings-data', function () {
     $settings = WebsiteSetting::first();
 
     return response()->json([
-
         // Website Identity
         'website_name' => $settings?->website_name,
         'website_tagline' => $settings?->website_tagline,
@@ -66,6 +67,33 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+// Public About Us Page
+Route::get('/about-us', function () {
+    $isPublished = AboutPage::whereKey(1)
+        ->where('is_published', true)
+        ->exists();
+
+    abort_unless($isPublished, 404);
+
+    return view('welcome');
+})->name('frontend.about');
+
+// Published About Us Content for Vue
+Route::get('/about-us-data', function () {
+    $page = AboutPage::whereKey(1)
+        ->where('is_published', true)
+        ->firstOrFail();
+
+    return response()->json([
+        'title' => $page->title,
+        'intro' => $page->intro,
+        'banner_url' => $page->banner_image
+            ? Storage::disk('public')->url($page->banner_image)
+            : null,
+        'banner_alt' => $page->banner_alt,
+    ]);
+})->name('frontend.about.data');
+
 Route::get('/services', function () {
     return view('welcome');
 })->name('frontend.services');
@@ -80,7 +108,6 @@ Route::post('/contact', [ContactController::class, 'store'])
 
 // Admin Guest Routes
 Route::middleware('guest')->prefix('admin')->name('admin.')->group(function () {
-
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
@@ -90,7 +117,6 @@ Route::middleware('guest')->prefix('admin')->name('admin.')->group(function () {
 
 // Admin Authenticated Routes
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-
     // Admin Dashboard
     Route::get('/', function () {
         abort_unless(auth()->user()->is_admin, 403);
@@ -127,6 +153,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::post('/contact-settings', [WebsiteSettingController::class, 'contactUpdate'])
         ->name('contact-settings.update');
+
+    // About Us Editor
+    Route::get('/about-us', [AboutPageController::class, 'edit'])
+        ->name('about.edit');
+
+    Route::put('/about-us', [AboutPageController::class, 'update'])
+        ->name('about.update');
 
     // Admin Logout
     Route::post('/logout', [AuthController::class, 'logout'])

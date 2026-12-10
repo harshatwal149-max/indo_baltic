@@ -19,7 +19,7 @@ const defaultTagline = 'YOUR GROWTH. OUR COMMITMENT.'
 
 const defaultLinks = [
     { label: 'Home', url: '/' },
-    { label: 'About Us', url: '/' },
+    { label: 'About Us', url: '/about-us' },
     { label: 'Our Services', url: '/services' },
     { label: 'Contact Us', url: '/contact' },
 ]

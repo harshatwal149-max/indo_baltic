@@ -7,13 +7,14 @@ const websiteName = ref('')
 const websiteTagline = ref('')
 
 const footerPhone = ref('')
-const footerEmail = ref('')
+const footerEmail = ref('')     
 const footerAddress = ref('')
 const footerMapUrl = ref('')
 const footerSocialLinks = ref({})
 
 const navLinks = [
     { label: 'Home', to: '/' },
+    { label: 'About Us', to: '/about-us' },
     { label: 'Services', to: '/services' },
     { label: 'Contact', to: '/contact' },
 ]
@@ -185,7 +186,7 @@ onMounted(async () => {
         </div>
 
         <!-- MAIN HEADER -->
-        <header class="border-b border-slate-200/80 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
+        <header class="mt-4 border-b border-slate-200/80 bg-white shadow-[0_2px_12px_rgba(15,23,42,0.04)]">
             <div class="relative mx-auto flex min-h-[86px] w-[94%] w-[92%] items-center justify-between gap-4">
 
                 <!-- LOGO LEFT -->
@@ -313,5 +314,5 @@ onMounted(async () => {
     </div>
 
     <!-- HEADER CONTENT SPACING -->
-    <div class="h-[102px] w-full sm:h-[110px] lg:h-[126px]"></div>
+    <div class="h-[118px] w-full sm:h-[126px] lg:h-[142px]"></div>
 </template>
