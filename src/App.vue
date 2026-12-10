@@ -4,11 +4,18 @@ import SiteFooter from './components/sitefooter.vue'
 </script>
 
 <template>
-    <SiteHeader />
+    <div class="flex min-h-screen flex-col">
 
-    <main>
-        <RouterView />
-    </main>
+        <!-- WEBSITE HEADER -->
+        <SiteHeader />
 
-    <SiteFooter />
+        <!-- MAIN PAGE CONTENT -->
+        <main class="w-full flex-1">
+            <RouterView />
+        </main>
+
+        <!-- WEBSITE FOOTER -->
+        <SiteFooter />
+
+    </div>
 </template>

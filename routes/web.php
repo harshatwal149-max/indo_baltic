@@ -62,13 +62,26 @@ Route::get('/website-settings-data', function () {
     ]);
 })->name('website-settings.data');
 
-// Frontend Vue Pages
+
+/*
+|--------------------------------------------------------------------------
+| Frontend Vue Pages
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// Public About Us Page
+
+/*
+|--------------------------------------------------------------------------
+| Public About Us Page
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/about-us', function () {
+
     $isPublished = AboutPage::whereKey(1)
         ->where('is_published', true)
         ->exists();
@@ -76,32 +89,100 @@ Route::get('/about-us', function () {
     abort_unless($isPublished, 404);
 
     return view('welcome');
+
 })->name('frontend.about');
 
-// Published About Us Content for Vue
+
+/*
+|--------------------------------------------------------------------------
+| About Us Dynamic Content API
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/about-us-data', function () {
+
     $page = AboutPage::whereKey(1)
         ->where('is_published', true)
         ->firstOrFail();
 
+    $imageUrl = static function ($path) {
+        return !empty($path)
+            ? Storage::disk('public')->url($path)
+            : null;
+    };
+
     return response()->json([
+
+        // Page Settings
         'title' => $page->title,
-        'intro' => $page->intro,
-        'banner_url' => $page->banner_image
-            ? Storage::disk('public')->url($page->banner_image)
-            : null,
+        'is_published' => $page->is_published,
+
+        // Banner Settings
+        'banner_heading' => $page->banner_heading
+            ?: $page->title,
+
+        'banner_subtitle' => $page->banner_subtitle,
+
+        'banner_url' => $imageUrl(
+            $page->banner_image
+        ),
+
         'banner_alt' => $page->banner_alt,
-        'sections' => collect($page->sections ?? [])->map(fn ($section) => [
-            'id' => $section['id'] ?? null,
-            'heading' => $section['heading'] ?? '',
-            'body' => $section['body'] ?? null,
-            'image_url' => !empty($section['image'])
-                ? Storage::disk('public')->url($section['image'])
-                : null,
-            'image_alt' => $section['image_alt'] ?? '',
-        ])->values()->all(),
-    ]);
+
+        // Introduction Settings
+        'intro_subtitle' => $page->intro_subtitle,
+
+        'intro_heading' => $page->intro_heading,
+
+        'intro' => $page->intro,
+
+        'intro_image_url' => $imageUrl(
+            $page->intro_image
+        ),
+
+        'intro_image_alt' => $page->intro_image_alt,
+
+        // Dynamic Page Sections
+        'sections' => collect($page->sections ?? [])
+            ->map(function ($section) use ($imageUrl) {
+
+                return [
+
+                    'id' => $section['id'] ?? null,
+
+                    'subtitle' => $section['subtitle'] ?? null,
+
+                    'heading' => $section['heading'] ?? '',
+
+                    'body' => $section['body'] ?? null,
+
+                    'image_url' => $imageUrl(
+                        $section['image'] ?? null
+                    ),
+
+                    'image_alt' => $section['image_alt'] ?? '',
+
+                    'image_position' =>
+                        ($section['image_position'] ?? 'right') === 'left'
+                            ? 'left'
+                            : 'right',
+
+                ];
+
+            })
+            ->values()
+            ->all(),
+
+    ])->header('Cache-Control', 'no-store');
+
 })->name('frontend.about.data');
+
+
+/*
+|--------------------------------------------------------------------------
+| Services and Contact Pages
+|--------------------------------------------------------------------------
+*/
 
 Route::get('/services', function () {
     return view('welcome');
@@ -115,62 +196,111 @@ Route::get('/contact', function () {
 Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store');
 
-// Admin Guest Routes
-Route::middleware('guest')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])
-        ->name('login');
 
-    Route::post('/login', [AuthController::class, 'login'])
-        ->name('login.submit');
-});
+/*
+|--------------------------------------------------------------------------
+| Admin Guest Routes
+|--------------------------------------------------------------------------
+*/
 
-// Admin Authenticated Routes
-Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-    // Admin Dashboard
-    Route::get('/', function () {
-        abort_unless(auth()->user()->is_admin, 403);
+Route::middleware('guest')
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
-        return view('admin.dashboard', [
-            'totalServices' => Service::count(),
-            'totalEnquiries' => Enquiry::count(),
-        ]);
-    })->name('dashboard');
+        Route::get('/login', [AuthController::class, 'showLogin'])
+            ->name('login');
 
-    // Services Management CRUD
-    Route::resource('/services', ServiceController::class);
+        Route::post('/login', [AuthController::class, 'login'])
+            ->name('login.submit');
 
-    // Enquiries Management CRUD
-    Route::resource('/enquiries', EnquiryController::class);
+    });
 
-    // Website Settings
-    Route::get('/website-settings', [WebsiteSettingController::class, 'index'])
-        ->name('website-settings.index');
 
-    Route::post('/website-settings', [WebsiteSettingController::class, 'update'])
-        ->name('website-settings.update');
+/*
+|--------------------------------------------------------------------------
+| Admin Authenticated Routes
+|--------------------------------------------------------------------------
+*/
 
-    // Footer Settings
-    Route::get('/footer-settings', [WebsiteSettingController::class, 'footerIndex'])
-        ->name('footer-settings.index');
+Route::middleware('auth')
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
-    Route::post('/footer-settings', [WebsiteSettingController::class, 'footerUpdate'])
-        ->name('footer-settings.update');
+        // Admin Dashboard
+        Route::get('/', function () {
 
-    // Contact Settings
-    Route::get('/contact-settings', [WebsiteSettingController::class, 'contactIndex'])
-        ->name('contact-settings.index');
+            abort_unless(auth()->user()->is_admin, 403);
 
-    Route::post('/contact-settings', [WebsiteSettingController::class, 'contactUpdate'])
-        ->name('contact-settings.update');
+            return view('admin.dashboard', [
+                'totalServices' => Service::count(),
+                'totalEnquiries' => Enquiry::count(),
+            ]);
 
-    // About Us Editor
-    Route::get('/about-us', [AboutPageController::class, 'edit'])
-        ->name('about.edit');
+        })->name('dashboard');
 
-    Route::put('/about-us', [AboutPageController::class, 'update'])
-        ->name('about.update');
 
-    // Admin Logout
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
-});
+        // Services Management CRUD
+        Route::resource('/services', ServiceController::class);
+
+
+        // Enquiries Management CRUD
+        Route::resource('/enquiries', EnquiryController::class);
+
+
+        // Website Settings
+        Route::get('/website-settings', [
+            WebsiteSettingController::class,
+            'index'
+        ])->name('website-settings.index');
+
+        Route::post('/website-settings', [
+            WebsiteSettingController::class,
+            'update'
+        ])->name('website-settings.update');
+
+
+        // Footer Settings
+        Route::get('/footer-settings', [
+            WebsiteSettingController::class,
+            'footerIndex'
+        ])->name('footer-settings.index');
+
+        Route::post('/footer-settings', [
+            WebsiteSettingController::class,
+            'footerUpdate'
+        ])->name('footer-settings.update');
+
+
+        // Contact Settings
+        Route::get('/contact-settings', [
+            WebsiteSettingController::class,
+            'contactIndex'
+        ])->name('contact-settings.index');
+
+        Route::post('/contact-settings', [
+            WebsiteSettingController::class,
+            'contactUpdate'
+        ])->name('contact-settings.update');
+
+
+        // About Us Page Builder
+        Route::get('/about-us', [
+            AboutPageController::class,
+            'edit'
+        ])->name('about.edit');
+
+        Route::put('/about-us', [
+            AboutPageController::class,
+            'update'
+        ])->name('about.update');
+
+
+        // Admin Logout
+        Route::post('/logout', [
+            AuthController::class,
+            'logout'
+        ])->name('logout');
+
+    });

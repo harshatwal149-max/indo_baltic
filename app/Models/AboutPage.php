@@ -8,10 +8,24 @@ class AboutPage extends Model
 {
     protected $fillable = [
         'title',
-        'intro',
+
+        // Banner fields
+        'banner_heading',
+        'banner_subtitle',
         'banner_image',
         'banner_alt',
+
+        // Introduction fields
+        'intro_subtitle',
+        'intro_heading',
+        'intro',
+        'intro_image',
+        'intro_image_alt',
+
+        // Dynamic content sections
         'sections',
+
+        // Publishing status
         'is_published',
     ];
 
