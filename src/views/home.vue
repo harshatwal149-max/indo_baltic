@@ -106,6 +106,55 @@ const news = [
 
 const photo = (id, width = 900) =>
     `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`
+
+
+// Homepage Hero Banner — editable from admin
+const defaultHero = {
+    subtitle: 'Your trusted partner in Europe',
+    heading: 'Connecting\nEurope & Asia.',
+    highlight: 'Creating Opportunities.',
+    description: 'Trade, accommodation, digital commerce and practical cross-border services — coordinated from Latvia.',
+    image: photo('photo-1514890547357-a9ee288728e0', 2000),
+}
+
+const hero = ref({ ...defaultHero })
+
+async function loadHeroBanner() {
+    try {
+        const response = await fetch('/website-settings-data', {
+            headers: { Accept: 'application/json' },
+            cache: 'no-store',
+        })
+
+        if (!response.ok) {
+            throw new Error(`Unable to load hero banner (${response.status})`)
+        }
+
+        const result = await response.json()
+        const settings = result.data ?? result
+        const configured = typeof settings.hero_heading === 'string'
+            && settings.hero_heading.trim().length > 0
+
+        hero.value = {
+            subtitle: configured ? (settings.hero_subtitle ?? '') : defaultHero.subtitle,
+            heading: configured ? settings.hero_heading : defaultHero.heading,
+            highlight: configured ? (settings.hero_highlight ?? '') : defaultHero.highlight,
+            description: configured ? (settings.hero_description ?? '') : defaultHero.description,
+            image: settings.hero_image || defaultHero.image,
+        }
+    } catch (error) {
+        console.error('Homepage hero banner loading error:', error)
+    }
+}
+
+function handleHeroImageError() {
+    if (hero.value.image !== defaultHero.image) {
+        hero.value.image = defaultHero.image
+    }
+}
+
+onMounted(loadHeroBanner)
+
 </script>
 
 <template>
@@ -114,30 +163,29 @@ const photo = (id, width = 900) =>
         <!-- HERO -->
         <section class="relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#fffaf3] sm:min-h-[560px] lg:min-h-[590px]">
             <img
-                :src="photo('photo-1514890547357-a9ee288728e0', 2000)"
-                alt="Historic Riga waterfront in Latvia"
+                :src="hero.image"
+                @error="handleHeroImageError"
+                alt=""
                 class="absolute inset-0 -z-20 h-full w-full scale-[1.01] object-cover object-center blur-[0.6px]"
             />
 
             <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#fffaf3]/88 via-[#fffaf3]/62 to-[#fffaf3]/08"></div>
 
             <!-- HERO CONTAINER ALIGNED WITH HEADER -->
-            <div class="mx-auto flex w-[94%] w-[92%] items-center py-20">
-                <div class="max-w-[920px]">
+            <div class="mx-auto flex w-[92%] items-center py-20">
+                <div class="w-full min-w-0 max-w-[1100px]">
 
-                    <p class="mb-5 text-xs font-extrabold uppercase tracking-[0.22em] text-[#94152a] sm:text-sm">
-                        Your trusted partner in Europe
+                    <p v-if="hero.subtitle" class="mb-5 text-[13px] font-extrabold uppercase tracking-[0.22em] text-[#94152a] md:text-[15px]">
+                        {{ hero.subtitle }}
                     </p>
 
-                    <h1 class="text-4xl font-black leading-[1.08] tracking-tight text-[#10294f] sm:text-5xl md:text-6xl lg:text-[76px] xl:text-[82px]">
-                        Connecting<br />
-                        Europe &amp; Asia.
-                        <span class="mt-1 block text-[#94152a]">Creating Opportunities.</span>
+                    <h1 class="break-words whitespace-pre-line text-[36px] font-bold leading-[1.12] tracking-tight text-[#10294f] md:text-[52px] lg:text-[76px]">
+                        {{ hero.heading }}
+                        <span v-if="hero.highlight" class="mt-1 block text-[#94152a]">{{ hero.highlight }}</span>
                     </h1>
 
-                    <p class="mt-6 max-w-[720px] text-base font-medium leading-7 text-[#26364c] sm:text-lg sm:leading-8 lg:text-xl">
-                        Trade, accommodation, digital commerce and practical cross-border services —
-                        coordinated from Latvia.
+                    <p v-if="hero.description" class="mt-6 max-w-[720px] whitespace-pre-line break-words text-base font-medium leading-7 text-[#26364c] md:text-lg md:leading-8 lg:text-[22px]">
+                        {{ hero.description }}
                     </p>
 
                     <div class="mt-9 flex flex-wrap items-center gap-4">
