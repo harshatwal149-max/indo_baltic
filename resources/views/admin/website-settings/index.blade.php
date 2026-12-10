@@ -213,7 +213,7 @@
 
     <div class="settings-intro">
         <h1>Website Branding</h1>
-        <p>Manage your website logo, favicon and business contact information from one place.</p>
+        <p>Manage your website logo, favicon, website identity and business contact information from one place.</p>
     </div>
 
     @if(session('success'))
@@ -319,6 +319,60 @@
                     Save Website Settings
                 </button>
             </div>
+
+        </form>
+
+    </div>
+
+    {{-- Website Identity Settings --}}
+    <div class="settings-card">
+
+        <h3>Website Identity</h3>
+
+        <p class="description">
+            Manage your website name and tagline displayed across your website.
+        </p>
+
+        <form action="{{ route('admin.website-settings.update') }}"
+              method="POST">
+
+            @csrf
+
+            <div class="form-grid">
+
+                {{-- Website Name --}}
+                <div class="form-group">
+                    <label for="website_name">Website Name</label>
+
+                    <input
+                        type="text"
+                        name="website_name"
+                        id="website_name"
+                        value="{{ old('website_name', $settings->website_name ?? '') }}"
+                        placeholder="Enter website name"
+                        maxlength="255"
+                    >
+                </div>
+
+                {{-- Website Tagline --}}
+                <div class="form-group">
+                    <label for="website_tagline">Website Tagline</label>
+
+                    <input
+                        type="text"
+                        name="website_tagline"
+                        id="website_tagline"
+                        value="{{ old('website_tagline', $settings->website_tagline ?? '') }}"
+                        placeholder="Enter website tagline"
+                        maxlength="255"
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="save-btn">
+                Save Website Identity
+            </button>
 
         </form>
 

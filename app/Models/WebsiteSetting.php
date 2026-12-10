@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class WebsiteSetting extends Model
 {
     protected $fillable = [
+        'website_name',
+        'website_tagline',
         'logo',
         'favicon',
         'footer_description',
