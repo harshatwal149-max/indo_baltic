@@ -13,16 +13,25 @@ use App\Models\Service;
 use App\Models\Enquiry;
 use App\Models\WebsiteSetting;
 
+
 // Default Laravel authentication redirect
 Route::get('/login', function () {
     return redirect()->route('admin.login');
 })->name('login');
 
-// Website Settings Data for Vue Frontend
+
+/*
+|--------------------------------------------------------------------------
+| Website Settings Data for Vue Frontend
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/website-settings-data', function () {
+
     $settings = WebsiteSetting::first();
 
     return response()->json([
+
         // Website Identity
         'website_name' => $settings?->website_name,
         'website_tagline' => $settings?->website_tagline,
@@ -36,6 +45,32 @@ Route::get('/website-settings-data', function () {
         'favicon' => $settings && $settings->favicon
             ? Storage::disk('public')->url($settings->favicon)
             : null,
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Homepage Hero Banner Settings
+        |--------------------------------------------------------------------------
+        */
+
+        'hero_subtitle' => $settings?->hero_subtitle,
+
+        'hero_heading' => $settings?->hero_heading,
+
+        'hero_highlight' => $settings?->hero_highlight,
+
+        'hero_description' => $settings?->hero_description,
+
+        'hero_image' => $settings && $settings->hero_image
+            ? Storage::disk('public')->url($settings->hero_image)
+            : null,
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Footer and Contact Settings
+        |--------------------------------------------------------------------------
+        */
 
         // Footer Description
         'footer_description' => $settings?->footer_description,
@@ -59,7 +94,9 @@ Route::get('/website-settings-data', function () {
 
         // Social Media Links
         'footer_social_links' => $settings?->footer_social_links ?? [],
-    ]);
+
+    ])->header('Cache-Control', 'no-store');
+
 })->name('website-settings.data');
 
 
@@ -192,6 +229,7 @@ Route::get('/contact', function () {
     return view('welcome');
 })->name('frontend.contact');
 
+
 // Contact Form Submission
 Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store');
@@ -228,6 +266,7 @@ Route::middleware('auth')
     ->name('admin.')
     ->group(function () {
 
+
         // Admin Dashboard
         Route::get('/', function () {
 
@@ -249,7 +288,31 @@ Route::middleware('auth')
         Route::resource('/enquiries', EnquiryController::class);
 
 
-        // Website Settings
+        /*
+        |--------------------------------------------------------------------------
+        | Homepage Hero Banner Settings
+        |--------------------------------------------------------------------------
+        */
+
+        // Show Hero Banner Editor
+        Route::get('/hero-banner', [
+            WebsiteSettingController::class,
+            'heroIndex'
+        ])->name('hero-banner.index');
+
+        // Update Hero Banner Settings
+        Route::post('/hero-banner', [
+            WebsiteSettingController::class,
+            'heroUpdate'
+        ])->name('hero-banner.update');
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Website Settings
+        |--------------------------------------------------------------------------
+        */
+
         Route::get('/website-settings', [
             WebsiteSettingController::class,
             'index'
@@ -261,7 +324,12 @@ Route::middleware('auth')
         ])->name('website-settings.update');
 
 
-        // Footer Settings
+        /*
+        |--------------------------------------------------------------------------
+        | Footer Settings
+        |--------------------------------------------------------------------------
+        */
+
         Route::get('/footer-settings', [
             WebsiteSettingController::class,
             'footerIndex'
@@ -273,7 +341,12 @@ Route::middleware('auth')
         ])->name('footer-settings.update');
 
 
-        // Contact Settings
+        /*
+        |--------------------------------------------------------------------------
+        | Contact Settings
+        |--------------------------------------------------------------------------
+        */
+
         Route::get('/contact-settings', [
             WebsiteSettingController::class,
             'contactIndex'
@@ -285,7 +358,12 @@ Route::middleware('auth')
         ])->name('contact-settings.update');
 
 
-        // About Us Page Builder
+        /*
+        |--------------------------------------------------------------------------
+        | About Us Page Builder
+        |--------------------------------------------------------------------------
+        */
+
         Route::get('/about-us', [
             AboutPageController::class,
             'edit'
