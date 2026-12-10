@@ -64,17 +64,8 @@ onMounted(async () => {
 
     <div class="about-page">
 
-        <!-- LOADING STATE -->
-
-        <div
-            v-if="loading"
-            class="about-state"
-            role="status"
-        >
-            <div class="about-spinner"></div>
-
-            <p>Loading About Us…</p>
-        </div>
+        <!-- Silent loading state -->
+        <div v-if="loading" class="about-loading-placeholder" aria-busy="true"></div>
 
         <!-- ERROR STATE -->
 
@@ -637,19 +628,9 @@ onMounted(async () => {
     font-size: 16px;
 }
 
-.about-spinner {
-    width: 38px;
-    height: 38px;
-    border: 3px solid #e2e8f0;
-    border-top-color: var(--about-accent);
-    border-radius: 50%;
-    animation: about-spin 0.8s linear infinite;
-}
-
-@keyframes about-spin {
-    to {
-        transform: rotate(360deg);
-    }
+.about-loading-placeholder {
+    min-height: 360px;
+    background: #ffffff;
 }
 
 .about-home-button {
@@ -766,10 +747,6 @@ onMounted(async () => {
 
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .about-spinner {
-        animation: none;
-    }
-}
+
 
 </style>
