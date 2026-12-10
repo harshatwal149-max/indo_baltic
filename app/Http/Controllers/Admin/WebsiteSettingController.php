@@ -159,58 +159,54 @@ class WebsiteSettingController extends Controller
 
         ]);
 
-        $settings = WebsiteSetting::firstOrCreate([]);
-
-        $oldImage = $settings->hero_image;
+        $oldImage = null;
         $newImage = null;
 
         try {
+            $settings = WebsiteSetting::firstOrCreate([]);
+            $oldImage = $settings->hero_image;
 
-            // Save Hero Banner Text
-            $settings->fill([
-                'hero_subtitle' => $validated['hero_subtitle'] ?? null,
-                'hero_heading' => $validated['hero_heading'],
-                'hero_highlight' => $validated['hero_highlight'] ?? null,
-                'hero_description' => $validated['hero_description'] ?? null,
-            ]);
+            // Assign validated fields explicitly.
+            $settings->hero_subtitle = $validated['hero_subtitle'] ?? null;
+            $settings->hero_heading = $validated['hero_heading'];
+            $settings->hero_highlight = $validated['hero_highlight'] ?? null;
+            $settings->hero_description = $validated['hero_description'] ?? null;
 
-            // Upload New Hero Background Image
             if ($request->hasFile('hero_image')) {
-
                 $newImage = $request->file('hero_image')
                     ->store('website/hero-banner', 'public');
 
                 if (!$newImage) {
-                    throw new \RuntimeException(
-                        'Unable to upload hero banner image.'
-                    );
+                    throw new \RuntimeException('Unable to upload hero banner image.');
                 }
 
                 $settings->hero_image = $newImage;
             }
 
-            // Save Hero Banner Settings
             if (!$settings->save()) {
-                throw new \RuntimeException(
-                    'Unable to save hero banner settings.'
-                );
+                throw new \RuntimeException('Unable to save hero banner settings.');
             }
-
         } catch (\Throwable $exception) {
+            report($exception);
 
-            // Remove New Image if Saving Fails
-            if ($newImage) {
-                Storage::disk('public')->delete($newImage);
+            if ($newImage && $newImage !== $oldImage) {
+                try {
+                    Storage::disk('public')->delete($newImage);
+                } catch (\Throwable $cleanupException) {
+                    report($cleanupException);
+                }
             }
 
-            report($exception);
+            $message = 'Unable to update hero banner. Please try again.';
+
+            if (app()->environment('local') && config('app.debug')) {
+                $message .= ' ' . $exception->getMessage();
+            }
 
             return redirect()
                 ->back()
                 ->withInput()
-                ->withErrors([
-                    'hero_image' => 'Unable to update hero banner. Please try again.',
-                ]);
+                ->withErrors(['hero_image' => $message]);
         }
 
         // Remove Old Image Only After Successful Save
