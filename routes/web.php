@@ -91,6 +91,15 @@ Route::get('/about-us-data', function () {
             ? Storage::disk('public')->url($page->banner_image)
             : null,
         'banner_alt' => $page->banner_alt,
+        'sections' => collect($page->sections ?? [])->map(fn ($section) => [
+            'id' => $section['id'] ?? null,
+            'heading' => $section['heading'] ?? '',
+            'body' => $section['body'] ?? null,
+            'image_url' => !empty($section['image'])
+                ? Storage::disk('public')->url($section['image'])
+                : null,
+            'image_alt' => $section['image_alt'] ?? '',
+        ])->values()->all(),
     ]);
 })->name('frontend.about.data');
 

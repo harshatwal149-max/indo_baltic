@@ -134,6 +134,14 @@
 
     <div class="menu-label">WEBSITE MANAGEMENT</div>
 
+    {{-- About Us --}}
+    <a href="{{ route('admin.about.edit') }}"
+       class="{{ request()->routeIs('admin.about.*') ? 'active' : '' }}"
+       title="About Us">
+        <span class="nav-icon">▣</span>
+        <span class="nav-text">About Us</span>
+    </a>
+
     {{-- Our Services --}}
     <a href="{{ route('admin.services.index') }}"
        class="{{ request()->routeIs('admin.services.*') ? 'active' : '' }}"

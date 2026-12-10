@@ -24,6 +24,12 @@ const defaultLinks = [
     { label: 'Contact Us', url: '/contact' },
 ]
 
+const internalPath = (url) => {
+    const value = String(url || '/').trim()
+    if (/^\/(?!\/)/.test(value)) return value.replace(/^\/about\/?$/, '/about-us')
+    return null
+}
+
 const phoneLink = computed(() => {
     return footerPhone.value
         ? `tel:${footerPhone.value.replace(/[\s()-]/g, '')}`
@@ -181,15 +187,14 @@ onMounted(async () => {
 
                 <nav class="flex flex-col gap-2.5">
 
-                    <a
-                        v-for="(link, index) in (footerLinks.length ? footerLinks : defaultLinks)"
-                        :key="index"
-                        :href="link.url || '/'"
-                        class="group flex items-center gap-2.5 text-sm text-white/85 transition-colors duration-200 hover:text-[#ffd15c]"
-                    >
-                        <span class="text-[#ffc12e] transition-transform duration-200 group-hover:translate-x-1">→</span>
-                        {{ link.label }}
-                    </a>
+                    <template v-for="(link, index) in (footerLinks.length ? footerLinks : defaultLinks)" :key="index">
+                        <RouterLink v-if="internalPath(link.url)" :to="internalPath(link.url)" class="group flex items-center gap-2.5 text-sm text-white/85 hover:text-[#ffd15c]">
+                            <span class="text-[#ffc12e]">→</span>{{ link.label }}
+                        </RouterLink>
+                        <a v-else :href="link.url" class="group flex items-center gap-2.5 text-sm text-white/85 hover:text-[#ffd15c]">
+                            <span class="text-[#ffc12e]">→</span>{{ link.label }}
+                        </a>
+                    </template>
 
                 </nav>
 
