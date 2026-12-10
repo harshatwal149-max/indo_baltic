@@ -21,6 +21,11 @@ Route::get('/website-settings-data', function () {
     $settings = WebsiteSetting::first();
 
     return response()->json([
+
+        // Website Identity
+        'website_name' => $settings?->website_name,
+        'website_tagline' => $settings?->website_tagline,
+
         // Logo
         'logo' => $settings && $settings->logo
             ? Storage::disk('public')->url($settings->logo)

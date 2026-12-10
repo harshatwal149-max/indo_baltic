@@ -3,6 +3,8 @@ import { ref, onMounted, computed } from 'vue'
 
 const menuOpen = ref(false)
 const logoUrl = ref('')
+const websiteName = ref('')
+const websiteTagline = ref('')
 
 const footerPhone = ref('')
 const footerEmail = ref('')
@@ -46,6 +48,9 @@ onMounted(async () => {
         }
 
         const settings = await response.json()
+
+        websiteName.value = settings.website_name || ''
+        websiteTagline.value = settings.website_tagline || ''
 
         logoUrl.value = settings.logo || ''
 
@@ -186,7 +191,7 @@ onMounted(async () => {
                 <!-- LOGO LEFT -->
                 <RouterLink
                     to="/"
-                    class="relative z-10 flex min-w-0 shrink items-center"
+                    class="relative z-10 flex min-w-0 shrink items-center gap-3"
                     @click="menuOpen = false"
                 >
                     <img
@@ -196,6 +201,26 @@ onMounted(async () => {
                         alt="Indo-Baltic Trade SIA"
                         class="h-auto max-h-12 w-auto object-contain sm:max-h-14 lg:max-h-[62px]"
                     />
+
+                    <!-- WEBSITE NAME AND TAGLINE -->
+                    <div
+                        v-if="websiteName || websiteTagline"
+                        class="flex min-w-0 flex-col"
+                    >
+                        <span
+                            v-if="websiteName"
+                            class="text-sm font-bold leading-tight text-slate-800 sm:text-base lg:text-lg"
+                        >
+                            {{ websiteName }}
+                        </span>
+
+                        <span
+                            v-if="websiteTagline"
+                            class="mt-1 text-[10px] leading-tight text-slate-500 sm:text-xs"
+                        >
+                            {{ websiteTagline }}
+                        </span>
+                    </div>
                 </RouterLink>
 
                 <!-- DESKTOP NAVIGATION EXACT CENTER -->
