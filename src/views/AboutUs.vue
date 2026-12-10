@@ -562,29 +562,29 @@ onMounted(async () => {
 .about-image-wrapper {
     position: relative;
     min-width: 0;
-    padding: 0 12px 12px 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 .about-image-frame {
     position: relative;
-    isolation: isolate;
-}
-
-.about-image-frame::before {
-    content: '';
-    position: absolute;
-    inset: 14px -12px -12px 14px;
-    border: 2px solid rgba(121, 16, 39, 0.20);
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
     border-radius: 12px;
-    z-index: -1;
+    box-sizing: border-box;
+    box-shadow: 0 8px 25px rgba(9, 44, 89, 0.10);
 }
 
 .about-content-image {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
-    border-radius: 10px;
-    box-shadow: 0 12px 35px rgba(9, 44, 89, 0.10);
+    object-fit: contain;
+    border-radius: 12px;
 }
 
 /* ========================================
@@ -762,14 +762,7 @@ onMounted(async () => {
         line-height: 1.85;
     }
 
-    .about-image-wrapper {
-        padding-right: 8px;
-        padding-bottom: 8px;
-    }
 
-    .about-image-frame::before {
-        inset: 10px -8px -8px 10px;
-    }
 
 }
 
