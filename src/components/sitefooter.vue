@@ -270,21 +270,16 @@ onMounted(async () => {
                     {{ footerAddress.split(',').slice(-2).join(',').trim() }}
                 </h4>
 
-                <a
-                    :href="mapLink"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="group block overflow-hidden rounded-lg border border-white/20 shadow-lg shadow-black/10"
-                >
+                <div class="footer-map-frame">
                     <iframe
                         title="Indo-Baltic Trade location"
                         :src="mapEmbedUrl"
-                        class="h-32 w-full border-0 transition duration-300 group-hover:brightness-105 sm:h-36"
+                        class="footer-map-iframe"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"
                         allowfullscreen
                     ></iframe>
-                </a>
+                </div>
 
                 <a
                     :href="mapLink"
@@ -321,3 +316,30 @@ onMounted(async () => {
 
     </footer>
 </template>
+
+<style scoped>
+.footer-map-frame {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+.footer-map-frame > .footer-map-iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+@media (min-width: 1024px) {
+    .footer-map-frame { height: 180px; }
+}
+</style>
