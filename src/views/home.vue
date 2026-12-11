@@ -170,7 +170,7 @@ onMounted(loadHeroBanner)
                 :src="hero.image"
                 @error="handleHeroImageError"
                 alt=""
-                class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+                class="absolute inset-0 -z-20 h-full w-full object-cover object-top"
             />
 
             <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#fffaf3]/75 via-[#fffaf3]/30 to-transparent"></div>
