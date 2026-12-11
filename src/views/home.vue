@@ -164,7 +164,7 @@ onMounted(loadHeroBanner)
     <div class="min-h-screen overflow-hidden bg-[#fffdf9] text-[#10294f]">
 
         <!-- HERO -->
-        <section :aria-busy="heroLoading" class="relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#fffaf3] sm:min-h-[560px] lg:min-h-[590px]">
+        <section :aria-busy="heroLoading" class="hero-typography relative isolate flex min-h-[500px] items-center overflow-hidden bg-[#fffaf3] sm:min-h-[560px] lg:min-h-[590px]">
             <img
                 v-if="!heroLoading"
                 :src="hero.image"
@@ -173,7 +173,7 @@ onMounted(loadHeroBanner)
                 class="absolute inset-0 -z-20 h-full w-full object-cover object-top"
             />
 
-            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#fffaf3]/75 via-[#fffaf3]/30 to-transparent"></div>
+            <div class="absolute inset-0 -z-10 bg-gradient-to-r from-[#fffaf3]/90 via-[#fffaf3]/75 to-[#fffaf3]/55 md:from-[#fffaf3]/75 md:via-[#fffaf3]/30 md:to-transparent"></div>
 
             <!-- HERO CONTAINER ALIGNED WITH HEADER -->
             <div v-if="!heroLoading" class="mx-auto flex w-[92%] items-center py-20">
@@ -183,12 +183,12 @@ onMounted(loadHeroBanner)
                         {{ hero.subtitle }}
                     </p>
 
-                    <h1 class="break-words whitespace-pre-line text-[36px] font-bold leading-[1.12] tracking-tight text-[#10294f] md:text-[52px] lg:text-[76px]">
+                    <h1 class="break-words whitespace-pre-line text-[36px] font-bold [font-synthesis:weight] leading-[1.12] tracking-tight text-[#10294f] md:text-[52px] lg:text-[76px]">
                         {{ hero.heading }}
-                        <span v-if="hero.highlight" class="mt-1 block text-[#94152a]">{{ hero.highlight }}</span>
+                        <span v-if="hero.highlight" class="mt-1 block font-bold text-[#94152a]">{{ hero.highlight }}</span>
                     </h1>
 
-                    <p v-if="hero.description" class="mt-6 max-w-[720px] whitespace-pre-line break-words text-base font-medium leading-7 text-[#26364c] md:text-lg md:leading-8 lg:text-[22px]">
+                    <p v-if="hero.description" class="mt-6 max-w-[720px] whitespace-pre-line break-words text-base font-semibold leading-7 text-[#10294f] md:text-[#26364c] md:text-lg md:leading-8 lg:text-[22px]">
                         {{ hero.description }}
                     </p>
 
@@ -205,7 +205,7 @@ onMounted(loadHeroBanner)
 
                         <RouterLink
                             to="/contact"
-                            class="inline-flex items-center rounded-full border-2 border-[#10294f] bg-[#10294f]/10 px-7 py-3.5 text-sm font-bold text-[#10294f] backdrop-blur-sm transition duration-300 hover:bg-[#10294f] hover:text-white"
+                            class="inline-flex items-center rounded-full border-2 border-[#10294f] bg-[#10294f] px-7 py-3.5 text-sm font-bold text-white md:bg-[#10294f]/10 md:text-[#10294f] md:backdrop-blur-sm transition duration-300 hover:bg-[#10294f] hover:text-white"
                         >
                             Contact Us
                         </RouterLink>
@@ -528,3 +528,17 @@ onMounted(loadHeroBanner)
 
     </div>
 </template>
+
+<style scoped>
+.hero-typography {
+    font-family: inherit;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-synthesis: weight;
+}
+.hero-typography h1,
+.hero-typography h1 span {
+    font-family: inherit;
+    font-weight: 700;
+}
+</style>
