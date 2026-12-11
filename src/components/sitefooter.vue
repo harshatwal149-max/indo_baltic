@@ -22,7 +22,7 @@ const defaultLinks = [
     { label: 'About Us', url: '/about-us' },
     { label: 'Our Services', url: '/services' },
     { label: 'Contact Us', url: '/contact' },
-]e
+]
 
 const internalPath = (url) => {
     const value = String(url || '/').trim()
