@@ -22,7 +22,7 @@ const defaultLinks = [
     { label: 'About Us', url: '/about-us' },
     { label: 'Our Services', url: '/services' },
     { label: 'Contact Us', url: '/contact' },
-]
+]e
 
 const internalPath = (url) => {
     const value = String(url || '/').trim()
@@ -297,10 +297,9 @@ onMounted(async () => {
         <!-- COPYRIGHT -->
         <div class="mx-auto flex w-full w-[92%] flex-col items-center justify-between gap-2 pt-3 text-center text-xs text-white/70 sm:flex-row sm:text-left">
 
-            <p>
-                © {{ new Date().getFullYear() }}
-                {{ copyrightText || 'Indo-Baltic Trade, SIA. All rights reserved.' }}
-            </p>
+           <p v-if="copyrightText">
+             {{ copyrightText }}
+                  </p>
 
             <RouterLink
                 to="/"
